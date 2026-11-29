@@ -22,7 +22,7 @@ echo 'Press TAB to aim' 1>&2
 echo 1>&2
 echo '    Cycles through target choices before firing' 1>&2
 echo 1>&2
-echo 'Press ENTRY to Fire' 1>&2
+echo 'Press ENTER to Fire' 1>&2
 echo 1>&2
 echo '    Kill lowest matching invader' 1>&2
 echo 1>&2
