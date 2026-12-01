@@ -675,7 +675,7 @@ untracked_all:
 repo_ready:
 	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
 	@echo '=-=-=-=-=-= files that make repo unclean listed below =-=-=-=-=-='
-	@output=$$(${GIT} status --porcelain) && \
+	@output=$$(${GIT} status --porcelain --untracked-files=all) && \
 	if [ -n "$$output" ]; then \
 	    printf '%s\n' "$$output"; \
 	    exit 1; \
@@ -688,7 +688,7 @@ repo_ready:
 repo_ready_all:
 	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
 	@echo '=-=-=-=-=-= files that make repo unclean, ignoring .gitignore, listed below =-=-=-=-=-='
-	@output=$$(${GIT} status --porcelain --ignored) && \
+	@output=$$(${GIT} status --porcelain --ignored --untracked-files=all) && \
 	if [ -n "$$output" ]; then \
 	    printf '%s\n' "$$output"; \
 	    exit 1; \
