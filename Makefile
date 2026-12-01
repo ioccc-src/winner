@@ -282,7 +282,7 @@ clobber:
 
 .PHONY: help genpath genfilelist all_jfmt verify_entry_files gen_authors quick_authors \
 	gen_location quick_location gen_years find_missing_links verify_html list_bad_html \
-	test entry_index gen_top_html \
+	untracked any_untracked repo_ready repo_ready_all test entry_index gen_top_html \
 	gen_next thanks gen_other_html quick_other_html quick_entry_index find_invalid_json \
 	gen_year_index quick_year_index quick_www www untar_entry_tarball untar_year_tarball \
 	form_entry_tarball form_year_tarball tar gen_status gen_sitemap find_invalid_json \
@@ -317,6 +317,11 @@ help:
 	@echo 'make untar_entry_tarball;: untar all entry tarballs'
 	@echo 'make untar_year_tarball	;: untar all year level tarballs'
 	@echo 'make all_jfmt		;: convert all entry and author JSON files into canonical form'
+	@echo
+	@echo 'make untracked		;: check repo for untracked files'
+	@echo 'make untracked_all	;: check repo for untracked files, ignoring .gitignore'
+	@echo 'make repo_ready		;: check if the repo is clean'
+	@echo 'make repo_ready_all	;: check if the repo is clean, ignoring .gitignore'
 	@echo
 	@echo '# Rules for IOCCC judges who maintain the official IOCCC website:'
 	@echo
@@ -371,9 +376,9 @@ help:
 	@echo
 	@echo '# harmless tests for anyone'
 	@echo
-	@echo 'make tab_check		;: check for ASCII tabs in markdown files'
-	@echo 'make find_missing_links	;: find markdown links to missing local files'
-	@echo 'make find_invalid_json	;; find invalid JSON files'
+	@echo 'make tab_check		;: check tracked markdown files for ASCII tabs'
+	@echo 'make find_missing_links	;: check links in tracked markdown files'
+	@echo 'make find_invalid_json	;; find invalid tracked JSON files'
 	@echo 'make verify_display_as	;; find invalid display_as / display_via_github combos'
 	@echo 'make list_bad_html	;: list HTML files with errors or warnings'
 	@echo 'make verify_html	;: validate HTML files using vnu, show HTML errors and warnings'
@@ -390,13 +395,15 @@ help:
 # Rules for building a local copy of the IOCCC website
 ######################################################
 
-# verify that there are no leading ASCII tabs in leading whitespace in markdown files
+# verify that tracked markdown files contain no ASCII tabs
 #
 tab_check:
 	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
-	@TAB_LIST="$$(${FIND} * \( -name NOTES -o -name tmp -o -name markdown.md \) -prune -o \
-				     -type f -name '*.md' -print0 | \
-			      ${XARGS} -0 ${GREP} -E -l '	')"; \
+	@TAB_LIST="$$(${GIT} grep -l -e '	' -- '*.md')"; status=$$?; \
+	    if [[ $$status -gt 1 ]]; then \
+		echo "$@: ERROR: unable to check tracked markdown files" 1>&2; \
+		exit $$status; \
+	    fi; \
 	    if [[ -n $$TAB_LIST ]]; then \
 	        echo "$@: ERROR: ASCII tab found in markdown file(s)" 1>&2 ; \
 		echo "$0: Warning: list of offending markdown file(s) starts below" 1>&2 ; \
@@ -637,6 +644,58 @@ list_bad_html:
 	@echo '=-=-=-=-=-= no HTML files with errors or warnings found =-=-=-=-=-='
 	@echo '=-=-=-=-= IOCCC complete ${MAKE} $@ =-=-=-=-='
 
+# determine if the repo has any untracked files that are not otherwise excluded by .gitignore
+#
+untracked:
+	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
+	@echo '=-=-=-=-=-= repo untracked files listed below =-=-=-=-=-='
+	@output=$$(${GIT} ls-files --others --exclude-standard) && \
+	if [ -n "$$output" ]; then \
+	    printf '%s\n' "$$output"; \
+	    exit 1; \
+	fi
+	@echo '=-=-=-=-=-= no repo untracked files were found  =-=-=-=-=-='
+	@echo '=-=-=-=-= IOCCC complete ${MAKE} $@ =-=-=-=-='
+
+# determine if the repo has any untracked files, ignoring .gitignore
+#
+untracked_all:
+	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
+	@echo '=-=-=-=-=-= repo untracked files, ignoring .gitignore, listed below =-=-=-=-=-='
+	@output=$$(${GIT} ls-files --others) && \
+	if [ -n "$$output" ]; then \
+	    printf '%s\n' "$$output"; \
+	    exit 1; \
+	fi
+	@echo '=-=-=-=-=-= no repo untracked files, ignoring .gitignore, were found  =-=-=-=-=-='
+	@echo '=-=-=-=-= IOCCC complete ${MAKE} $@ =-=-=-=-='
+
+# determine if the repo has any files that make repo unclean that are not otherwise excluded by .gitignore
+#
+repo_ready:
+	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
+	@echo '=-=-=-=-=-= files that make repo unclean listed below =-=-=-=-=-='
+	@output=$$(${GIT} status --porcelain) && \
+	if [ -n "$$output" ]; then \
+	    printf '%s\n' "$$output"; \
+	    exit 1; \
+	fi
+	@echo '=-=-=-=-=-= no that cause make repo unclean were found  =-=-=-=-=-='
+	@echo '=-=-=-=-= IOCCC complete ${MAKE} $@ =-=-=-=-='
+
+# determine if the repo has any that make repo unclean, ignoring .gitignore
+#
+repo_ready_all:
+	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
+	@echo '=-=-=-=-=-= files that make repo unclean, ignoring .gitignore, listed below =-=-=-=-=-='
+	@output=$$(${GIT} status --porcelain --ignored) && \
+	if [ -n "$$output" ]; then \
+	    printf '%s\n' "$$output"; \
+	    exit 1; \
+	fi
+	@echo '=-=-=-=-=-= no files that make repo unclean, ignoring .gitignore, were found  =-=-=-=-=-='
+	@echo '=-=-=-=-= IOCCC complete ${MAKE} $@ =-=-=-=-='
+
 # convert author_wins.csv, manifest.csv and year_prize.csv CSV files to
 # .entry.json files.
 #
@@ -657,10 +716,7 @@ entry2csv:
 #
 test:
 	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
-	@echo '=-=-=-=-= IOCCC begin make clobber =-=-=-=-='
-	@echo '... hiding verbose output on stdout ...'
-	@${MAKE} clobber >/dev/null
-	@echo '=-=-=-=-= IOCCC complete make clobber =-=-=-=-='
+	@${MAKE} repo_ready
 	@${MAKE} tab_check
 	@echo '=-=-=-=-= IOCCC begin make genpath =-=-=-=-='
 	@echo '... hiding verbose output on stdout ...'
@@ -833,10 +889,12 @@ thanks: ${GEN_TOP_HTML} thanks-for-help.md
 #
 quick_www:
 	@echo '=-=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-=-='
+ifneq (${SKIP_CLOBBER},1)
 	@echo '=-=-=-=-= IOCCC begin make clobber =-=-=-=-='
 	@echo '... hiding verbose output on stdout ...'
 	@${MAKE} clobber >/dev/null
 	@echo '=-=-=-=-= IOCCC complete make clobber =-=-=-=-='
+endif
 	@${MAKE} tab_check
 	@echo '=-=-=-=-= IOCCC begin make genpath =-=-=-=-='
 	@echo '... hiding verbose output on stdout ...'
@@ -865,10 +923,12 @@ quick_www:
 #
 www:
 	@echo '=-=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-=-='
+ifneq (${SKIP_CLOBBER},1)
 	@echo '=-=-=-=-= IOCCC begin make clobber =-=-=-=-='
 	@echo '... hiding verbose output on stdout ...'
 	@${MAKE} clobber >/dev/null
 	@echo '=-=-=-=-= IOCCC complete make clobber =-=-=-=-='
+endif
 	@${MAKE} tab_check
 	@echo '=-=-=-=-= IOCCC begin make genpath =-=-=-=-='
 	@echo '... hiding verbose output on stdout ...'
@@ -933,10 +993,12 @@ form_year_tarball: ${ALL_YEARS} ${TAR_YEAR}
 #
 tar:
 	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
+ifneq (${SKIP_CLOBBER},1)
 	@echo '=-=-=-=-= IOCCC begin make clobber =-=-=-=-='
 	@echo '... hiding verbose output on stdout ...'
 	@${MAKE} clobber >/dev/null
 	@echo '=-=-=-=-= IOCCC complete make clobber =-=-=-=-='
+endif
 	@echo '=-=-=-=-= IOCCC begin make genpath =-=-=-=-='
 	@echo '... hiding verbose output on stdout ...'
 	@${MAKE} genpath >/dev/null
@@ -975,7 +1037,12 @@ timestamp:
 #
 update:
 	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
-	${MAKE} www UPDATE_DEFER_SITEMAP=1
+	@echo '=-=-=-=-= IOCCC begin make clobber =-=-=-=-='
+	@echo '... hiding verbose output on stdout ...'
+	@${MAKE} clobber >/dev/null
+	@echo '=-=-=-=-= IOCCC complete make clobber =-=-=-=-='
+	${MAKE} test
+	${MAKE} www UPDATE_DEFER_SITEMAP=1 SKIP_CLOBBER=1
 	${MAKE} form_entry_tarball
 	${MAKE} form_year_tarball
 	${MAKE} gen_sitemap

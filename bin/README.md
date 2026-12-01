@@ -608,14 +608,37 @@ For example:
     sed -i -f bin/html.sed file
 ```
 
+<div id="check-html">
+#### [check_html.sh](%%REPO_URL%%/bin/check_html.sh)
+</div>
+
+Validate HTML files with the Nu HTML Checker. `make verify_html` displays
+diagnostics, while `make list_bad_html` lists failing paths. Both treat warnings
+as errors.
+
+The default `bin/exclude.cfg` contains one topdir-relative path or pattern per
+line; blank lines and lines beginning with `#` are ignored. An optional leading
+`/` anchors a pattern at topdir. `*`, `?`, and character classes match within
+one path component, while a component consisting of `**` matches zero or more
+components. Wildcards also match hidden names. Exclusions apply to explicitly
+named files as well as directory scans. For example:
+
+``` <!---text-->
+    /archive/historic/[12][0-9][0-9][0-9]/**
+```
+
+This excludes HTML files at any depth inside a four-digit historic year directory
+beginning with `1` or `2`. Use `-e .` to disable exclusions.
+
 
 <div id="find-missing-links">
 #### [find-missing-links.sh](%%REPO_URL%%/bin/find-missing-links.sh)
 </div>
 
-Check links in Git-tracked markdown files against local files and generated
-HTML anchors. The tool uses `python3` and `pandoc` to parse markdown links,
-including reference links, while ignoring code blocks and inline code.
+Check links in Git-tracked `*.md` files against local files and generated HTML
+anchors. Use `-a` to check all `*.md` files, including untracked and ignored
+files. The tool uses `python3` and `pandoc` to parse markdown links, including
+reference links, while ignoring code blocks and inline code.
 
 Published markdown targets are checked against their generated HTML. Same-page
 anchors in unpublished markdown are checked against the source headings.
@@ -651,10 +674,13 @@ We recommend that this tool be invoked via the top level `Makefile`:
 
 This script uses the `jparse(1)` tool, which can be obtained from the
 [mkiocccentry repo](https://github.com/ioccc-src/mkiocccentry)'s copy of the
-[jparse repo](https://github.com/xexyl/jparse/), and searches for any invalid
-JSON files in the tree.
+[jparse repo](https://github.com/xexyl/jparse/), and searches for invalid
+Git-tracked `*.json` files. Use `-a` to check all `*.json` files, including
+untracked and ignored files.
 
 This is important because the IOCCC makes extensive use of JSON.
+
+Both all-files scans exclude Git metadata and do not follow directory symlinks.
 
 For example:
 

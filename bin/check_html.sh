@@ -106,7 +106,7 @@ export LC_ALL="C"
 
 # set variables referenced in the usage message
 #
-export VERSION="1.3.0 2026-11-26"
+export VERSION="1.3.1 2026-11-30"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -152,7 +152,8 @@ export USAGE="usage: $0 [-h] [-v level] [-V] [-a] [-d topdir] [-e exclude_file] 
     file ...        files or directories under topdir to validate; - reads stdin
                     directories are scanned recursively without following directory symlinks
                     default extensions: .html, .htm, .xhtml, .xht
-                    exclusions apply to both explicit files and directory scans
+                    exclusions apply to both explicit files and directory scans;
+                    patterns use *, ?, [], and ** relative to topdir
 
 Exit codes:
      0         all HTML file(s) are OK
