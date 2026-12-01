@@ -44,7 +44,7 @@ writing by [contacting the judges](../contact.html).
 
 ## Rules Version
 
-These IOCCC Rules are version **30.02 2026-10-22**.
+These IOCCC Rules are version **30.03 2026-12-01**.
 
 <p class="leftbar">
 The <span style='font-size:28px;'><b>&verbar;</b></span> symbol
@@ -419,8 +419,10 @@ tool.
 **NOTE**: it is better to use the `${MAKE}` variable as then one may
 override the `make` command.
 
-**NOTE**: it is better to **NOT** modify `${CC}` in your Makefile as
-this makes your program more portable.
+<p class="leftbar">
+**NOTE**: it is better to **NOT** modify `${CC}` in your Makefile as the default
+keeps it more portable.
+</p>
 
 See [Rule 15 - GNU Makefile](rules.html#rule15-gnu-makefile).
 
@@ -527,16 +529,18 @@ prog.c](guidelines.html#guideline13-nocr).
 ## Rule 14 - Resubmitting lost submissions
 </div>
 
-Submissions that are substantially similar to previous winning IOCCC
-entries are discouraged. See the
-FAQ on "[What types of entries have been frequently submitted to the
-IOCCC?](../faq.html#frequent-themes).
-
 You are allowed to resubmit to a later contest, a submission that
 didn't win the IOCCC. If you do so, then you would be **WELL ADVISED**
 to try and enhance and improve your submission. If you do resubmit
 something that didn't previously win, then you are encouraged to
 mention this in your `remarks.md` file as this **sometimes** helps.
+
+<p class="leftbar">
+On the other hand, submissions that are substantially similar to previous
+winning IOCCC entries are discouraged. See the FAQ on "[What types of entries
+have been frequently submitted to the IOCCC?](../faq.html#frequent-themes).
+</p>
+
 
 <div id="rule15">
 <div id="rule15-gnu-makefile">
@@ -599,14 +603,16 @@ Makefile](guidelines.html#guideline15-gnu-makefile).
 Your source code, data files, remarks, URLs, and program output **MUST
 NOT obviously identify** the author(s) of your code (unless you are
 **Peter Honeyman** or pretending to be **Peter Honeyman**). In order to
-be impartial, the [Judges](https://www.ioccc.org/judges.html) do **NOT**
+be impartial, the [Judges](https://www.ioccc.org/judges.html) do **NOT** want to
 know who is submitting programs to the IOCCC until final selection is
 made, and **ONLY** submissions that won.
 </p>
 
+<p class="leftbar">
 Even if you are a past winner, you **MUST NOT** reveal your identity
-deliberately or by accident anywhere in your submission. **_Failure to
+deliberately, or by accident, **ANYWHERE** in your submission. **_Failure to
 comply may result in the submission being disqualified_**.
+</p>
 
 <p class="leftbar">
 See [Guidelines for Rule 16 - Anonymous
@@ -640,6 +646,11 @@ compressed by `xz(1)`) **as constructed by** `mkiocccentry(1)`, which
 The tarball **MUST** be a **v7 format** tarball, and any supplementary
 tarballs you provide **MUST ALSO** be **v7 format**.
 
+<p class="leftbar">
+Do **NOT** use a supplementary tarball just to get past the limit on the number
+of files.
+</p>
+
 The sum of all file lengths, after unpacking from the tarball, **MUST**
 be less than `27651*1024` (**28314624**) bytes.
 
@@ -658,10 +669,13 @@ options that are labelled as "**for TESTING purposes**", **OR**
 labelled as "**for the use by the IOCCC judges only**", in their
 respective man pages.
 
+<p class="leftbar">
 Submissions may **ONLY** use [mkiocccentry
 toolkit](https://github.com/ioccc-src/mkiocccentry) command lines that
-confirm to the command's `-h` "_print help message_", again
-notwithstanding the options for testing and the IOCCC judges.
+conform to the command's `-h` "_print help message_", again
+notwithstanding the options for testing (but only for testing) and the IOCCC
+judges.
+</p>
 
 The `prog.c` file should pass the [Rule 2 - Size
 restrictions](rules.html#rule2-size) checks performed by

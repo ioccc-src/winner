@@ -13,7 +13,7 @@ permission in writing by [contacting the Judges](../contact.html).
 ## Guidelines Version
 
 <p class="leftbar">
-These IOCCC Guidelines are version **30.03 2026-10-27**.
+These IOCCC Guidelines are version **30.04 2026-12-01**.
 </p>
 
 <p class="leftbar">
@@ -73,17 +73,19 @@ restrictions](rules.html#rule2-size) in an excessive way.
 
 Some use of `#include` statements (i.e. `-include stdio.h`) and/or
 implicit `#define`s (i.e.  `-Dfoo=bar`) on the C compiler command line
-is perfectly reasonable..
+is perfectly reasonable.
 
 As a guide, consider the level of `#include` statements and/or implicit
 defines on the C compiler command line that are found in [winning
 Entries](https://www.ioccc.org/years.html), and try to **NOT** set a
 new record.
 
+<p class="leftbar">
 If you believe you need to significantly abuse `#include` statements
-and/or implicit defines on the C compiler command line, then try to
-make a case for why in your submission's `remarks.md` file: maybe the
-Judges won't reject your submission.
+and/or implicit defines on the C compiler command line to circumvent the size
+rule, then try to make a case for why in your submission's `remarks.md` file:
+maybe the Judges won't reject your submission.
+</p>
 
 
 Jump to: [top](#)
@@ -242,13 +244,13 @@ Jump to: [top](#)
 While it is **NOT** required, you are allowed to use tools or services
 such as:
 
-* Code generators
-* Static and runtime code analysis tools
-* Machine learning tools
-* Natural language models
-* Large language models (LLMs)
-* Code copilot tools
-* So called "_AI services_"
+* Code generators.
+* Static and runtime code analysis tools.
+* Machine learning tools.
+* Natural language models.
+* Large language models (LLMs).
+* Code copilot tools.
+* So called "_AI services_".
 * Etc.
 
 The IOCCC has a rich history of remarkable winning entries created by
@@ -312,8 +314,8 @@ one could put in their `Makefile`:
         @echo "See remarks section about alternate ways to compile"
 ```
 
-and then include special notes in your `remarks.md` file for alternate
-/ human intervention based building.
+and then include special notes in your `remarks.md` file for alternate / human
+intervention based building.
 
 
 Jump to: [top](#)
@@ -536,6 +538,11 @@ An _extra file_ is defined as a file that is not `prog.c`,
 `.auth.json` and `.info.json`: unless it's not in the top level
 directory, in which case it **IS** an _extra file_.
 
+<p class="leftbar">
+Nonetheless, dot files are still forbidden in subdirectories, and are **NOT**
+copied by mkiocccentry.
+</p>
+
 The **non**-extra files are considered _free files_, and do not count
 towards the [Rule 17 - Use
 mkiocccentry](rules.html#rule17-mkiocccentry) limit of **31** _extra
@@ -574,7 +581,7 @@ and get around [Rule 17 - use mkiocccentry](rules.html#rule17-mkiocccentry)
 in terms of limits on the number of files, nor in terms of the tarball
 size.  It is OK if the use of a URL is to download auxiliary data for
 some auxiliary purpose (e.g., a test suite) that isn't critical to
-the submission.  It is **NOT** OK to use a URL to evade [Rule 17 -
+the submission.  It is **NOT** OK to use a URL to circumvent [Rule 17 -
 use mkiocccentry](rules.html#rule17-mkiocccentry) limits.
 </p>
 
@@ -584,8 +591,8 @@ to submissions that, as part of their `prog` execution, access URLs.
 Nevertheless, the `prog.c` should make use of a URL redirection service
 such as [tinyurl](https://tinyurl.com) in the source code, as the
 [Judges](../judges.html) will be looking at the source code in detail,
-and you do **NOT obviously want to identify** the author(s) of your code via
-the URLs that your submission uses!
+and you obviously do **NOT want to identify** the author(s) of your code via the
+URLs that your submission uses!
 </p>
 
 See the FAQ on "[extra files](../faq.html#extra-files)" for details on
@@ -680,9 +687,11 @@ problem, particularly in or near the final round.  On the other hand,
 we have seen some otherwise excellent submissions fall down because
 they didn't work as documented.
 
-If you submission has bugs and/or mis-features, you are **MUCH BETTER**
-off documenting such bugs and/or mis-features in your `remarks.md`
+<p class="leftbar">
+If your submission has bugs and/or misfeatures, you are **MUCH BETTER**
+off documenting such bugs and/or misfeatures in your `remarks.md`
 file.
+</p>
 
 Consider an example of a [prime
 number](https://en.wikipedia.org/wiki/Prime_number) printing program
@@ -691,7 +700,7 @@ that claims that 16 is a prime number.  Noting such a bug in your
 
 > "_this submission sometimes prints the 4th power of a prime by mistake_"
 
-Sometimes a strange bug or (mis-)feature can even help the submission!
+Sometimes a strange bug or (mis)feature can even help the submission!
 Of course, a correctly working submission might be better.
 
 We tend to look down on a [prime
@@ -877,8 +886,8 @@ We **very slightly dislike** variables that are implicitly defined as `int`.
 </p>
 
 <p class="leftbar">
-If you must use variables that are implicitly defined as `int`, **PLEASE** be sure to add `-Wno-implicit-int`
-in the `${CSILENCE}` make variable.
+If you must use variables that are implicitly defined as `int`, **PLEASE** be
+sure to add `-Wno-implicit-int` in the `${CSILENCE}` make variable.
 </p>
 
 
@@ -919,6 +928,11 @@ We tend to **like _less_** a submission that requires either `gcc`
 **OR** `clang`.  **We _prefer_ submissions** that can compile under
 **BOTH** `gcc` **AND** `clang`. **Hint!**
 
+<p class="leftbar">
+This is why we recommend you do **NOT** modify the `CC` variable in the
+Makefile.
+</p>
+
 We **RECOMMEND** that the compiler flags you use in your submission's
 `Makefile` are supported by **BOTH** `gcc` **AND** `clang`.
 
@@ -949,8 +963,7 @@ interesting and sometimes amusing, will have to wait until they are
 required by a C standard that are actually implemented in **BOTH**
 `gcc` **AND** `clang`.
 
-We **DISLIKE** submissions that require the use of
-`-fnested-functions`.
+We **DISLIKE** submissions that require the use of `-fnested-functions`.
 
 
 <div id="about-variadic-functions">
@@ -1136,9 +1149,11 @@ Don't assume the use of a particular browser.  Instead assume a generic
 browser that forms to a widely used [W3C
 standard](https://www.w3.org/standards/).
 
-Don't assume a particular sound sub-system or video driver is installed
+<p class="leftbar">
+Don't assume a particular sound subsystem or video driver is installed
 in the OS. Instead, make use of a well known and widely available open
 source program (one that actually works) to display audio/visual data.
+</p>
 
 X client submissions should avoid using X related libraries and
 software that are not in wide spread use.
@@ -1168,8 +1183,10 @@ manager.
 One should restrict libcurses to portable features found on both BSD
 and Linux curses.
 
+<p class="leftbar">
 If you do `#include <curses.h>` make **CERTAIN** you link in curses
-(i.e.  `-lcurses`) and not ncurses (i.e. `-lncurses`).
+(i.e.  `-lcurses`) and **NOT** ncurses (i.e. `-lncurses`).
+</p>
 
 Jump to: [top](#)
 
@@ -1202,7 +1219,7 @@ and so shouldn't be used.
 </p>
 
 <p class="leftbar">
-If need threading, use POSIX `<pthread.h>`, and link the `-lpthread`
+If you need threading, use POSIX `<pthread.h>`, and link the `-lpthread`
 library.
 </p>
 
@@ -1292,6 +1309,12 @@ We **strongly** advise you to be sure that shell scripts, including
 identify any problems, warnings, and information messages.  Your shell
 scripts should be free of all errors, warnings, and info messages when
 tested with the `shellcheck(1)` tool.
+</p>
+
+<p class="leftbar">
+This does not mean you cannot disable certain warnings, of course, as some
+warnings are sometimes incorrect or can, when fixing them, make the script
+harder to read or cause various other problems.
 </p>
 
 Jump to: [top](#)
@@ -1396,17 +1419,21 @@ Jump to: [top](#)
 </div>
 </div>
 
+<p class="leftbar">
 The [IOCCC submit server](https://submit.ioccc.org), and related
 services use the **most recent version** of the [mkiocccentry
 toolkit](https://github.com/ioccc-src/mkiocccentry): submissions that
 package using older versions of the [mkiocccentry
-toolkit](https://github.com/ioccc-src/mkiocccentry) are **LIKELY** to
-be **REJECTED**!
+toolkit](https://github.com/ioccc-src/mkiocccentry) will **FAIL** server
+validation!
+</p>
 
+<p class="leftbar">
 You **REALLY SHOULD** use the latest [mkiocccentry
 toolkit](https://github.com/ioccc-src/mkiocccentry) to package your
-submission as submissions that use an older version are **WILL**
+submission as submissions that use an older version **WILL**
 be **REJECTED**!
+</p>
 
 The `mkiocccentry(1)` tool runs a number of checks by way of these
 [mkiocccentry toolkit](https://github.com/ioccc-src/mkiocccentry)
@@ -1443,8 +1470,10 @@ your current directory is the top of the source tree:
     man soup/man/man1/chkentry.1
 ```
 
-The above `man(1)` commands will show the toolkit man pages without
-having to install them first.
+<p class="leftbar">
+If installed, as is recommended, one should just specify the command name e.g.
+`man mkiocccentry`, but the above would be how to do it from the source tree.
+</p>
 
 So that you do not have to repeatedly answer all the `mkiocccentry(1)`
 questions, use `mkiocccentry -a answers ...` to create a file
@@ -1457,15 +1486,12 @@ The `mkiocccentry -A answers ...` does the same thing except that the
 The `mkiocccentry -i answers ...` will still be required to confirm
 "_Yes/No_" questions.
 
+<p class="leftbar">
 Use `mkiocccentry -Y -i answers ...` to force a yes answers with **great
 caution** because it might force a yes answer to something you do
 **NOT** want, such as a change in your code that violates a detected
-rule.
-
-The `mkiocccentry -i answers ...` will still be required to confirm
-"_Yes/No_" questions.  While `mkiocccentry -Y -i answers ...` will force
-yes answers, use with **great caution**, because it might force a yes
-answer to something you do **NOT** want.
+rule or something you do **NOT** want.
+</p>
 
 To help with not having to repeatedly enter a UUID, put your UUID into
 a file and use `mkiocccentry -u uuidfile ...`, or use `mkiocccentry -U
@@ -1552,9 +1578,11 @@ they are found directly under the top level directory (`topdir`):
 * `prog.orig.c`
 * filenames matching the `[0-9][0-9][0-9][0-9]_*.tar.bz2` file glob
 
+<p class="leftbar">
 The files listed in the above list are allowed to exist in
-sub-directories: just **NOT** directly under the top level directory
+subdirectories: just **NOT** directly under the top level directory
 (`topdir`).
+</p>
 
 The `mkiocccentry(1)` tool evaluates all filenames and directory names
 in a case independent way: thus `FOO`, `Foo`, and `foo` are considered
