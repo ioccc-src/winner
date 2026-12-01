@@ -55,6 +55,39 @@
 </blockquote>
 
 
+<div id="20261201">
+## 2026-12-01
+</div>
+
+<p class="leftbar">
+The preliminary [IOCCC30 rules](next/rules.html), the preliminary [IOCCC30 guidelines](next/guidelines.html)
+have been updated with vertical diff marks, like you may see for this paragraph.
+For the most part, we added missing vertical diff marks, as well as improved the text in a few places
+(also vertical diff marked).
+</p>
+
+The preliminary [IOCCC30 mkiocccentry toolkit](https://github.com/ioccc-src/mkiocccentry) has undergone some minor technical changes,
+
+All those will become finalized when **IOCCC30** enters the **OPEN** state on **2026-12-08 02:00:02.102832 UTC**.
+
+**IMPORTANT NOTE**: The [IOCCC30 rules](next/rules.html) and [IOCCC30
+guidelines](next/guidelines.html) are **tentative** and may change
+prior to the start of the **OPEN** state: your feedback and/or
+corrections **are very welcome** while they are still tentative.
+For information on how to provide feedback to the tentative rules
+and/or guidelines, see: [faq.html#questions](faq.html#questions) and
+[faq.html#feedback](faq.html#feedback).
+
+**IMPORTANT NOTE**: The [mkiocccentry
+toolkit](https://github.com/ioccc-src/mkiocccentry) has been updated
+for **IOCCC30**.  The **old IOCCC29** mkiocccentry toolkit will **NOT**
+work for **IOCCC30**.  If you have downloaded and/or installed the
+mkiocccentry toolkit previously, you **MUST** update the toolkit in
+order for your submission to be accepted as valid.
+
+For information on how to enter **IOCCC30**, see: [quick-start.html#enter](quick-start.html#enter)
+
+
 <div id="20261106">
 ## 2026-11-06
 </div>
