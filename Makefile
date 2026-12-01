@@ -372,8 +372,8 @@ help:
 	@echo '# harmless tests for anyone'
 	@echo
 	@echo 'make tab_check		;: check tracked markdown files for ASCII tabs'
-	@echo 'make find_missing_links	;: find markdown links to missing local files'
-	@echo 'make find_invalid_json	;; find invalid JSON files'
+	@echo 'make find_missing_links	;: check links in tracked markdown files'
+	@echo 'make find_invalid_json	;; find invalid tracked JSON files'
 	@echo 'make verify_display_as	;; find invalid display_as / display_via_github combos'
 	@echo 'make list_bad_html	;: list HTML files with errors or warnings'
 	@echo 'make verify_html	;: validate HTML files using vnu, show HTML errors and warnings'

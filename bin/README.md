@@ -635,9 +635,10 @@ beginning with `1` or `2`. Use `-e .` to disable exclusions.
 #### [find-missing-links.sh](%%REPO_URL%%/bin/find-missing-links.sh)
 </div>
 
-Check links in Git-tracked markdown files against local files and generated
-HTML anchors. The tool uses `python3` and `pandoc` to parse markdown links,
-including reference links, while ignoring code blocks and inline code.
+Check links in Git-tracked `*.md` files against local files and generated HTML
+anchors. Use `-a` to check all `*.md` files, including untracked and ignored
+files. The tool uses `python3` and `pandoc` to parse markdown links, including
+reference links, while ignoring code blocks and inline code.
 
 Published markdown targets are checked against their generated HTML. Same-page
 anchors in unpublished markdown are checked against the source headings.
@@ -673,10 +674,13 @@ We recommend that this tool be invoked via the top level `Makefile`:
 
 This script uses the `jparse(1)` tool, which can be obtained from the
 [mkiocccentry repo](https://github.com/ioccc-src/mkiocccentry)'s copy of the
-[jparse repo](https://github.com/xexyl/jparse/), and searches for any invalid
-JSON files in the tree.
+[jparse repo](https://github.com/xexyl/jparse/), and searches for invalid
+Git-tracked `*.json` files. Use `-a` to check all `*.json` files, including
+untracked and ignored files.
 
 This is important because the IOCCC makes extensive use of JSON.
+
+Both all-files scans exclude Git metadata and do not follow directory symlinks.
 
 For example:
 

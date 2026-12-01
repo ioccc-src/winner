@@ -2,7 +2,8 @@
 #
 # find-missing-links.sh - check local Markdown links and HTML anchors
 #
-# Check links in tracked Markdown files; remote URLs are not checked.
+# Check links in tracked Markdown files, or all Markdown files with -a.
+# Remote URLs are not checked.
 # Published HTML targets are also checked for the requested anchors.
 #
 #  See the IOCCC markdown best practices file, markdown.html, for more info.
@@ -90,7 +91,7 @@ shopt -s globstar	# enable ** to match all files and zero or more directories an
 
 # set variables referenced in the usage message
 #
-export VERSION="1.3.0 2026-11-26"
+export VERSION="1.3.1 2026-11-30"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -110,12 +111,13 @@ export TOPDIR
 
 # usage
 #
-export USAGE="usage: $0 [-h] [-v level] [-V] [-d topdir]
+export USAGE="usage: $0 [-h] [-v level] [-V] [-a] [-d topdir]
 
 	-h		print help message and exit
 	-v level	set verbosity level (def level: 0)
 	-V		print version string and exit
 
+	-a		scan all *.md files, including untracked and ignored files
 	-d topdir	set topdir (def: $TOPDIR)
 
 Exit codes:
@@ -134,7 +136,8 @@ $NAME version: $VERSION"
 
 # parse command line
 #
-while getopts :hv:Vd:nN flag; do
+ALL_FILES=
+while getopts :hv:Vad:nN flag; do
   case "$flag" in
     h) echo "$USAGE" 1>&2
 	exit 2
@@ -143,6 +146,8 @@ while getopts :hv:Vd:nN flag; do
 	;;
     V) echo "$VERSION"
 	exit 2
+	;;
+    a) ALL_FILES=true
 	;;
     d) TOPDIR="$OPTARG"
 	;;
@@ -251,7 +256,9 @@ if ! command -v python3 >/dev/null 2>&1; then
 fi
 # The shell is already in topdir; using "." also supports a relative -d path.
 #
-python3 -B "$SCRIPT_DIR/check_local_links.py" --root .
+CHECK_OPTIONS=(--root .)
+[[ -n $ALL_FILES ]] && CHECK_OPTIONS+=(--all-files)
+python3 -B "$SCRIPT_DIR/check_local_links.py" "${CHECK_OPTIONS[@]}"
 status=$?
 # Preserve this tool's documented internal-error exit code range.
 #
