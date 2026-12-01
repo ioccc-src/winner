@@ -498,7 +498,7 @@ granted provided this copyright and notice are included in its entirety
 and remains unaltered. All other uses <strong>MUST</strong> receive prior permission in
 writing by <a href="../contact.html">contacting the judges</a>.</p>
 <h2 id="rules-version">Rules Version</h2>
-<p>These IOCCC Rules are version <strong>30.02 2026-10-22</strong>.</p>
+<p>These IOCCC Rules are version <strong>30.03 2026-12-01</strong>.</p>
 <p class="leftbar">
 The <span style="font-size:28px;"><b>|</b></span> symbol
 indicates a <strong>change</strong> from the previous IOCCC.
@@ -774,8 +774,10 @@ environment</a>.</p>
 tool.</p>
 <p><strong>NOTE</strong>: it is better to use the <code>${MAKE}</code> variable as then one may
 override the <code>make</code> command.</p>
-<p><strong>NOTE</strong>: it is better to <strong>NOT</strong> modify <code>${CC}</code> in your Makefile as
-this makes your program more portable.</p>
+<p class="leftbar">
+<strong>NOTE</strong>: it is better to <strong>NOT</strong> modify <code>${CC}</code> in your Makefile as the default
+keeps it more portable.
+</p>
 <p>See <a href="rules.html#rule15-gnu-makefile">Rule 15 - GNU Makefile</a>.</p>
 <p>See <a href="guidelines.html#guideline9-no-interactive">Guidelines for Rule 9 - No interactive compiling
 allowed</a>.</p>
@@ -854,15 +856,16 @@ prog.c</a>.</p>
 <section id="rule14">
 <h2 id="rule-14---resubmitting-lost-submissions">Rule 14 - Resubmitting lost submissions</h2>
 </section>
-<p>Submissions that are substantially similar to previous winning IOCCC
-entries are discouraged. See the
-FAQ on “<a href="../faq.html#frequent-themes">What types of entries have been frequently submitted to the
-IOCCC?</a>.</p>
 <p>You are allowed to resubmit to a later contest, a submission that
 didn’t win the IOCCC. If you do so, then you would be <strong>WELL ADVISED</strong>
 to try and enhance and improve your submission. If you do resubmit
 something that didn’t previously win, then you are encouraged to
 mention this in your <code>remarks.md</code> file as this <strong>sometimes</strong> helps.</p>
+<p class="leftbar">
+On the other hand, submissions that are substantially similar to previous
+winning IOCCC entries are discouraged. See the FAQ on “<a href="../faq.html#frequent-themes">What types of entries
+have been frequently submitted to the IOCCC?</a>.
+</p>
 <div id="rule15">
 <section id="rule15-gnu-makefile">
 <h2 id="rule-15---gnu-makefile">Rule 15 - GNU Makefile</h2>
@@ -908,13 +911,15 @@ Makefile</a>.</p>
 Your source code, data files, remarks, URLs, and program output <strong>MUST
 NOT obviously identify</strong> the author(s) of your code (unless you are
 <strong>Peter Honeyman</strong> or pretending to be <strong>Peter Honeyman</strong>). In order to
-be impartial, the <a href="https://www.ioccc.org/judges.html">Judges</a> do <strong>NOT</strong>
+be impartial, the <a href="https://www.ioccc.org/judges.html">Judges</a> do <strong>NOT</strong> want to
 know who is submitting programs to the IOCCC until final selection is
 made, and <strong>ONLY</strong> submissions that won.
 </p>
-<p>Even if you are a past winner, you <strong>MUST NOT</strong> reveal your identity
-deliberately or by accident anywhere in your submission. <strong><em>Failure to
-comply may result in the submission being disqualified</em></strong>.</p>
+<p class="leftbar">
+Even if you are a past winner, you <strong>MUST NOT</strong> reveal your identity
+deliberately, or by accident, <strong>ANYWHERE</strong> in your submission. <strong><em>Failure to
+comply may result in the submission being disqualified</em></strong>.
+</p>
 <p class="leftbar">
 See <a href="guidelines.html#guideline16-anonymous-judging">Guidelines for Rule 16 - Anonymous
 judging</a>.
@@ -938,6 +943,10 @@ compressed by <code>xz(1)</code>) <strong>as constructed by</strong> <code>mkioc
 <strong>MUST</strong> be within <strong>[1..3999971]</strong> bytes in size.</p>
 <p>The tarball <strong>MUST</strong> be a <strong>v7 format</strong> tarball, and any supplementary
 tarballs you provide <strong>MUST ALSO</strong> be <strong>v7 format</strong>.</p>
+<p class="leftbar">
+Do <strong>NOT</strong> use a supplementary tarball just to get past the limit on the number
+of files.
+</p>
 <p>The sum of all file lengths, after unpacking from the tarball, <strong>MUST</strong>
 be less than <code>27651*1024</code> (<strong>28314624</strong>) bytes.</p>
 <p>The submission <strong>MUST</strong> pass all <code>txzchk(1)</code> checks, and the tarball
@@ -951,10 +960,13 @@ toolkit</a> command line
 options that are labelled as “<strong>for TESTING purposes</strong>”, <strong>OR</strong>
 labelled as “<strong>for the use by the IOCCC judges only</strong>”, in their
 respective man pages.</p>
-<p>Submissions may <strong>ONLY</strong> use <a href="https://github.com/ioccc-src/mkiocccentry">mkiocccentry
+<p class="leftbar">
+Submissions may <strong>ONLY</strong> use <a href="https://github.com/ioccc-src/mkiocccentry">mkiocccentry
 toolkit</a> command lines that
-confirm to the command’s <code>-h</code> “<em>print help message</em>”, again
-notwithstanding the options for testing and the IOCCC judges.</p>
+conform to the command’s <code>-h</code> “<em>print help message</em>”, again
+notwithstanding the options for testing (but only for testing) and the IOCCC
+judges.
+</p>
 <p>The <code>prog.c</code> file should pass the <a href="rules.html#rule2-size">Rule 2 - Size
 restrictions</a> checks performed by
 <code>iocccsize(1)</code>.</p>

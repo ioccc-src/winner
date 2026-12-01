@@ -477,7 +477,7 @@ entirety and remains unaltered. All other uses must receive prior
 permission in writing by <a href="../contact.html">contacting the Judges</a>.</p>
 <h2 id="guidelines-version">Guidelines Version</h2>
 <p class="leftbar">
-These IOCCC Guidelines are version <strong>30.03 2026-10-27</strong>.
+These IOCCC Guidelines are version <strong>30.04 2026-12-01</strong>.
 </p>
 <p class="leftbar">
 The <span style="font-size:28px;"><b>|</b></span> symbol
@@ -521,15 +521,17 @@ Makefile) to get around the <a href="rules.html#rule2-size">Rule 2 - Size
 restrictions</a> in an excessive way.</p>
 <p>Some use of <code>#include</code> statements (i.e. <code>-include stdio.h</code>) and/or
 implicit <code>#define</code>s (i.e. <code>-Dfoo=bar</code>) on the C compiler command line
-is perfectly reasonable..</p>
+is perfectly reasonable.</p>
 <p>As a guide, consider the level of <code>#include</code> statements and/or implicit
 defines on the C compiler command line that are found in <a href="https://www.ioccc.org/years.html">winning
 Entries</a>, and try to <strong>NOT</strong> set a
 new record.</p>
-<p>If you believe you need to significantly abuse <code>#include</code> statements
-and/or implicit defines on the C compiler command line, then try to
-make a case for why in your submission’s <code>remarks.md</code> file: maybe the
-Judges won’t reject your submission.</p>
+<p class="leftbar">
+If you believe you need to significantly abuse <code>#include</code> statements
+and/or implicit defines on the C compiler command line to circumvent the size
+rule, then try to make a case for why in your submission’s <code>remarks.md</code> file:
+maybe the Judges won’t reject your submission.
+</p>
 <p>Jump to: <a href="#">top</a></p>
 <div id="guideline2">
 <section id="guideline2-size">
@@ -647,13 +649,13 @@ know</a>”.</p>
 <p>While it is <strong>NOT</strong> required, you are allowed to use tools or services
 such as:</p>
 <ul>
-<li>Code generators</li>
-<li>Static and runtime code analysis tools</li>
-<li>Machine learning tools</li>
-<li>Natural language models</li>
-<li>Large language models (LLMs)</li>
-<li>Code copilot tools</li>
-<li>So called “<em>AI services</em>”</li>
+<li>Code generators.</li>
+<li>Static and runtime code analysis tools.</li>
+<li>Machine learning tools.</li>
+<li>Natural language models.</li>
+<li>Large language models (LLMs).</li>
+<li>Code copilot tools.</li>
+<li>So called “<em>AI services</em>”.</li>
 <li>Etc.</li>
 </ul>
 <p>The IOCCC has a rich history of remarkable winning entries created by
@@ -697,8 +699,8 @@ one could put in their <code>Makefile</code>:</p>
 <pre><code>    prog: prog.c
         ${CC} prog.c -DNON_HUMAN_COMPILE -o prog
         @echo &quot;See remarks section about alternate ways to compile&quot;</code></pre>
-<p>and then include special notes in your <code>remarks.md</code> file for alternate
-/ human intervention based building.</p>
+<p>and then include special notes in your <code>remarks.md</code> file for alternate / human
+intervention based building.</p>
 <p>Jump to: <a href="#">top</a></p>
 <div id="guideline11">
 <section id="guideline11-abuse">
@@ -869,6 +871,10 @@ LIKELY</strong> to be <strong>REJECTED</strong>!</p>
 <code>prog.alt.c</code>, <code>try.sh</code>, <code>try.alt.sh</code>, <code>remarks.md</code>, <code>Makefile</code>,
 <code>.auth.json</code> and <code>.info.json</code>: unless it’s not in the top level
 directory, in which case it <strong>IS</strong> an <em>extra file</em>.</p>
+<p class="leftbar">
+Nonetheless, dot files are still forbidden in subdirectories, and are <strong>NOT</strong>
+copied by mkiocccentry.
+</p>
 <p>The <strong>non</strong>-extra files are considered <em>free files</em>, and do not count
 towards the <a href="rules.html#rule17-mkiocccentry">Rule 17 - Use
 mkiocccentry</a> limit of <strong>31</strong> <em>extra
@@ -900,7 +906,7 @@ and get around <a href="rules.html#rule17-mkiocccentry">Rule 17 - use mkiocccent
 in terms of limits on the number of files, nor in terms of the tarball
 size. It is OK if the use of a URL is to download auxiliary data for
 some auxiliary purpose (e.g., a test suite) that isn’t critical to
-the submission. It is <strong>NOT</strong> OK to use a URL to evade <a href="rules.html#rule17-mkiocccentry">Rule 17 -
+the submission. It is <strong>NOT</strong> OK to use a URL to circumvent <a href="rules.html#rule17-mkiocccentry">Rule 17 -
 use mkiocccentry</a> limits.
 </p>
 <p class="leftbar">
@@ -909,8 +915,8 @@ to submissions that, as part of their <code>prog</code> execution, access URLs.
 Nevertheless, the <code>prog.c</code> should make use of a URL redirection service
 such as <a href="https://tinyurl.com">tinyurl</a> in the source code, as the
 <a href="../judges.html">Judges</a> will be looking at the source code in detail,
-and you do <strong>NOT obviously want to identify</strong> the author(s) of your code via
-the URLs that your submission uses!
+and you obviously do <strong>NOT want to identify</strong> the author(s) of your code via the
+URLs that your submission uses!
 </p>
 <p>See the FAQ on “<a href="../faq.html#extra-files">extra files</a>” for details on
 how to make a v7 tarball.</p>
@@ -976,9 +982,11 @@ your <code>remarks.md</code> file.</p>
 problem, particularly in or near the final round. On the other hand,
 we have seen some otherwise excellent submissions fall down because
 they didn’t work as documented.</p>
-<p>If you submission has bugs and/or mis-features, you are <strong>MUCH BETTER</strong>
-off documenting such bugs and/or mis-features in your <code>remarks.md</code>
-file.</p>
+<p class="leftbar">
+If your submission has bugs and/or misfeatures, you are <strong>MUCH BETTER</strong>
+off documenting such bugs and/or misfeatures in your <code>remarks.md</code>
+file.
+</p>
 <p>Consider an example of a <a href="https://en.wikipedia.org/wiki/Prime_number">prime
 number</a> printing program
 that claims that 16 is a prime number. Noting such a bug in your
@@ -986,7 +994,7 @@ that claims that 16 is a prime number. Noting such a bug in your
 <blockquote>
 <p>“<em>this submission sometimes prints the 4th power of a prime by mistake</em>”</p>
 </blockquote>
-<p>Sometimes a strange bug or (mis-)feature can even help the submission!
+<p>Sometimes a strange bug or (mis)feature can even help the submission!
 Of course, a correctly working submission might be better.</p>
 <p>We tend to look down on a <a href="https://en.wikipedia.org/wiki/Prime_number">prime
 number</a> printer that claims
@@ -1124,8 +1132,8 @@ your submission.</p>
 We <strong>very slightly dislike</strong> variables that are implicitly defined as <code>int</code>.
 </p>
 <p class="leftbar">
-If you must use variables that are implicitly defined as <code>int</code>, <strong>PLEASE</strong> be sure to add <code>-Wno-implicit-int</code>
-in the <code>${CSILENCE}</code> make variable.
+If you must use variables that are implicitly defined as <code>int</code>, <strong>PLEASE</strong> be
+sure to add <code>-Wno-implicit-int</code> in the <code>${CSILENCE}</code> make variable.
 </p>
 <section id="about-cpp">
 <h3 id="about-c-preprocessor">About C preprocessor</h3>
@@ -1150,6 +1158,10 @@ in a C preprocessor directive must be the 1st non-whitespace byte.</p>
 <p>We tend to <strong>like <em>less</em></strong> a submission that requires either <code>gcc</code>
 <strong>OR</strong> <code>clang</code>. <strong>We <em>prefer</em> submissions</strong> that can compile under
 <strong>BOTH</strong> <code>gcc</code> <strong>AND</strong> <code>clang</code>. <strong>Hint!</strong></p>
+<p class="leftbar">
+This is why we recommend you do <strong>NOT</strong> modify the <code>CC</code> variable in the
+Makefile.
+</p>
 <p>We <strong>RECOMMEND</strong> that the compiler flags you use in your submission’s
 <code>Makefile</code> are supported by <strong>BOTH</strong> <code>gcc</code> <strong>AND</strong> <code>clang</code>.</p>
 <p>We <strong>DISLIKE</strong> the use of obscure compiler flags, especially if <code>gcc</code>
@@ -1171,8 +1183,7 @@ encouragement of nested functions. Such constructions, while
 interesting and sometimes amusing, will have to wait until they are
 required by a C standard that are actually implemented in <strong>BOTH</strong>
 <code>gcc</code> <strong>AND</strong> <code>clang</code>.</p>
-<p>We <strong>DISLIKE</strong> submissions that require the use of
-<code>-fnested-functions</code>.</p>
+<p>We <strong>DISLIKE</strong> submissions that require the use of <code>-fnested-functions</code>.</p>
 <h3 id="about-variadic-functions">About variadic functions</h3>
 <p>If your submission uses functions that have a variable number of
 arguments, <strong>be careful</strong>. Systems implement <code>va_list</code> in a wide
@@ -1296,9 +1307,11 @@ that adapt to a wide collection of environments will be favored.</p>
 <p>Don’t assume the use of a particular browser. Instead assume a generic
 browser that forms to a widely used <a href="https://www.w3.org/standards/">W3C
 standard</a>.</p>
-<p>Don’t assume a particular sound sub-system or video driver is installed
+<p class="leftbar">
+Don’t assume a particular sound subsystem or video driver is installed
 in the OS. Instead, make use of a well known and widely available open
-source program (one that actually works) to display audio/visual data.</p>
+source program (one that actually works) to display audio/visual data.
+</p>
 <p>X client submissions should avoid using X related libraries and
 software that are not in wide spread use.</p>
 <p>As of Red Hat RHEL9.0, the X.org server is deprecated. See the FAQ on
@@ -1319,8 +1332,10 @@ manager.</p>
 </section>
 <p>One should restrict libcurses to portable features found on both BSD
 and Linux curses.</p>
-<p>If you do <code>#include &lt;curses.h&gt;</code> make <strong>CERTAIN</strong> you link in curses
-(i.e. <code>-lcurses</code>) and not ncurses (i.e. <code>-lncurses</code>).</p>
+<p class="leftbar">
+If you do <code>#include &lt;curses.h&gt;</code> make <strong>CERTAIN</strong> you link in curses
+(i.e. <code>-lcurses</code>) and <strong>NOT</strong> ncurses (i.e. <code>-lncurses</code>).
+</p>
 <p>Jump to: <a href="#">top</a></p>
 <h3 id="about-threads">About threads</h3>
 <p class="leftbar">
@@ -1345,7 +1360,7 @@ As of 2026, The C standard threads aren’t widely supported for Unix-like syste
 and so shouldn’t be used.
 </p>
 <p class="leftbar">
-If need threading, use POSIX <code>&lt;pthread.h&gt;</code>, and link the <code>-lpthread</code>
+If you need threading, use POSIX <code>&lt;pthread.h&gt;</code>, and link the <code>-lpthread</code>
 library.
 </p>
 <p>Jump to: <a href="#">top</a></p>
@@ -1413,6 +1428,11 @@ We <strong>strongly</strong> advise you to be sure that shell scripts, including
 identify any problems, warnings, and information messages. Your shell
 scripts should be free of all errors, warnings, and info messages when
 tested with the <code>shellcheck(1)</code> tool.
+</p>
+<p class="leftbar">
+This does not mean you cannot disable certain warnings, of course, as some
+warnings are sometimes incorrect or can, when fixing them, make the script
+harder to read or cause various other problems.
 </p>
 <p>Jump to: <a href="#">top</a></p>
 <h3 id="miscellaneous">Miscellaneous</h3>
@@ -1502,16 +1522,20 @@ importance: or is it? :-)</p>
 <h2 id="guidelines-for-the-mkiocccentry-toolkit">Guidelines for the mkiocccentry toolkit</h2>
 </section>
 </div>
-<p>The <a href="https://submit.ioccc.org">IOCCC submit server</a>, and related
+<p class="leftbar">
+The <a href="https://submit.ioccc.org">IOCCC submit server</a>, and related
 services use the <strong>most recent version</strong> of the <a href="https://github.com/ioccc-src/mkiocccentry">mkiocccentry
 toolkit</a>: submissions that
 package using older versions of the <a href="https://github.com/ioccc-src/mkiocccentry">mkiocccentry
-toolkit</a> are <strong>LIKELY</strong> to
-be <strong>REJECTED</strong>!</p>
-<p>You <strong>REALLY SHOULD</strong> use the latest <a href="https://github.com/ioccc-src/mkiocccentry">mkiocccentry
+toolkit</a> will <strong>FAIL</strong> server
+validation!
+</p>
+<p class="leftbar">
+You <strong>REALLY SHOULD</strong> use the latest <a href="https://github.com/ioccc-src/mkiocccentry">mkiocccentry
 toolkit</a> to package your
-submission as submissions that use an older version are <strong>WILL</strong>
-be <strong>REJECTED</strong>!</p>
+submission as submissions that use an older version <strong>WILL</strong>
+be <strong>REJECTED</strong>!
+</p>
 <p>The <code>mkiocccentry(1)</code> tool runs a number of checks by way of these
 <a href="https://github.com/ioccc-src/mkiocccentry">mkiocccentry toolkit</a>
 tools:</p>
@@ -1539,8 +1563,10 @@ your current directory is the top of the source tree:</p>
     man test_ioccc/man/man1/fnamchk.1
     man soup/man/man1/chksubmit.1
     man soup/man/man1/chkentry.1</code></pre>
-<p>The above <code>man(1)</code> commands will show the toolkit man pages without
-having to install them first.</p>
+<p class="leftbar">
+If installed, as is recommended, one should just specify the command name e.g.
+<code>man mkiocccentry</code>, but the above would be how to do it from the source tree.
+</p>
 <p>So that you do not have to repeatedly answer all the <code>mkiocccentry(1)</code>
 questions, use <code>mkiocccentry -a answers ...</code> to create a file
 containing the answers you first give, and later enter <code>mkiocccentry -i answers ...</code> to reuse those same answers.</p>
@@ -1548,14 +1574,12 @@ containing the answers you first give, and later enter <code>mkiocccentry -i ans
 <strong>answers file will be overwritten</strong>.</p>
 <p>The <code>mkiocccentry -i answers ...</code> will still be required to confirm
 “<em>Yes/No</em>” questions.</p>
-<p>Use <code>mkiocccentry -Y -i answers ...</code> to force a yes answers with <strong>great
+<p class="leftbar">
+Use <code>mkiocccentry -Y -i answers ...</code> to force a yes answers with <strong>great
 caution</strong> because it might force a yes answer to something you do
 <strong>NOT</strong> want, such as a change in your code that violates a detected
-rule.</p>
-<p>The <code>mkiocccentry -i answers ...</code> will still be required to confirm
-“<em>Yes/No</em>” questions. While <code>mkiocccentry -Y -i answers ...</code> will force
-yes answers, use with <strong>great caution</strong>, because it might force a yes
-answer to something you do <strong>NOT</strong> want.</p>
+rule or something you do <strong>NOT</strong> want.
+</p>
 <p>To help with not having to repeatedly enter a UUID, put your UUID into
 a file and use <code>mkiocccentry -u uuidfile ...</code>, or use <code>mkiocccentry -U UUID ...</code> to give the <code>UUID</code> on the command line. If you also use <code>-a answers</code> or <code>-A answers</code> the UUID will be recorded, assuming it is a
 valid UUID.</p>
@@ -1616,9 +1640,11 @@ they are found directly under the top level directory (<code>topdir</code>):</p>
 <li><code>prog.orig.c</code></li>
 <li>filenames matching the <code>[0-9][0-9][0-9][0-9]_*.tar.bz2</code> file glob</li>
 </ul>
-<p>The files listed in the above list are allowed to exist in
-sub-directories: just <strong>NOT</strong> directly under the top level directory
-(<code>topdir</code>).</p>
+<p class="leftbar">
+The files listed in the above list are allowed to exist in
+subdirectories: just <strong>NOT</strong> directly under the top level directory
+(<code>topdir</code>).
+</p>
 <p>The <code>mkiocccentry(1)</code> tool evaluates all filenames and directory names
 in a case independent way: thus <code>FOO</code>, <code>Foo</code>, and <code>foo</code> are considered
 the <strong>SAME</strong> file even if your filesystem doesn’t do the same.</p>
