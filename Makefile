@@ -371,7 +371,7 @@ help:
 	@echo
 	@echo '# harmless tests for anyone'
 	@echo
-	@echo 'make tab_check		;: check for ASCII tabs in markdown files'
+	@echo 'make tab_check		;: check tracked markdown files for ASCII tabs'
 	@echo 'make find_missing_links	;: find markdown links to missing local files'
 	@echo 'make find_invalid_json	;; find invalid JSON files'
 	@echo 'make verify_display_as	;; find invalid display_as / display_via_github combos'
@@ -390,13 +390,15 @@ help:
 # Rules for building a local copy of the IOCCC website
 ######################################################
 
-# verify that there are no leading ASCII tabs in leading whitespace in markdown files
+# verify that tracked markdown files contain no ASCII tabs
 #
 tab_check:
 	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
-	@TAB_LIST="$$(${FIND} * \( -name NOTES -o -name tmp -o -name markdown.md \) -prune -o \
-				     -type f -name '*.md' -print0 | \
-			      ${XARGS} -0 ${GREP} -E -l '	')"; \
+	@TAB_LIST="$$(${GIT} grep -l -e '	' -- '*.md')"; status=$$?; \
+	    if [[ $$status -gt 1 ]]; then \
+		echo "$@: ERROR: unable to check tracked markdown files" 1>&2; \
+		exit $$status; \
+	    fi; \
 	    if [[ -n $$TAB_LIST ]]; then \
 	        echo "$@: ERROR: ASCII tab found in markdown file(s)" 1>&2 ; \
 		echo "$0: Warning: list of offending markdown file(s) starts below" 1>&2 ; \

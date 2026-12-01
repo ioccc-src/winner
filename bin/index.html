@@ -848,6 +848,21 @@ satisfy html lints.</p>
     sed -f bin/html.sed file &gt; output
 
     sed -i -f bin/html.sed file</code></pre>
+<section id="check-html">
+<h4 id="check_html.sh"><a href="https://github.com/ioccc-src/winner/blob/master/bin/check_html.sh">check_html.sh</a></h4>
+</section>
+<p>Validate HTML files with the Nu HTML Checker. <code>make verify_html</code> displays
+diagnostics, while <code>make list_bad_html</code> lists failing paths. Both treat warnings
+as errors.</p>
+<p>The default <code>bin/exclude.cfg</code> contains one topdir-relative path or pattern per
+line; blank lines and lines beginning with <code>#</code> are ignored. An optional leading
+<code>/</code> anchors a pattern at topdir. <code>*</code>, <code>?</code>, and character classes match within
+one path component, while a component consisting of <code>**</code> matches zero or more
+components. Wildcards also match hidden names. Exclusions apply to explicitly
+named files as well as directory scans. For example:</p>
+<pre><code>    /archive/historic/[12][0-9][0-9][0-9]/**</code></pre>
+<p>This excludes HTML files at any depth inside a four-digit historic year directory
+beginning with <code>1</code> or <code>2</code>. Use <code>-e .</code> to disable exclusions.</p>
 <section id="find-missing-links">
 <h4 id="find-missing-links.sh"><a href="https://github.com/ioccc-src/winner/blob/master/bin/find-missing-links.sh">find-missing-links.sh</a></h4>
 </section>

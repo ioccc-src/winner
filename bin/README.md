@@ -608,6 +608,28 @@ For example:
     sed -i -f bin/html.sed file
 ```
 
+<div id="check-html">
+#### [check_html.sh](%%REPO_URL%%/bin/check_html.sh)
+</div>
+
+Validate HTML files with the Nu HTML Checker. `make verify_html` displays
+diagnostics, while `make list_bad_html` lists failing paths. Both treat warnings
+as errors.
+
+The default `bin/exclude.cfg` contains one topdir-relative path or pattern per
+line; blank lines and lines beginning with `#` are ignored. An optional leading
+`/` anchors a pattern at topdir. `*`, `?`, and character classes match within
+one path component, while a component consisting of `**` matches zero or more
+components. Wildcards also match hidden names. Exclusions apply to explicitly
+named files as well as directory scans. For example:
+
+``` <!---text-->
+    /archive/historic/[12][0-9][0-9][0-9]/**
+```
+
+This excludes HTML files at any depth inside a four-digit historic year directory
+beginning with `1` or `2`. Use `-e .` to disable exclusions.
+
 
 <div id="find-missing-links">
 #### [find-missing-links.sh](%%REPO_URL%%/bin/find-missing-links.sh)
