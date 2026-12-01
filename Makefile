@@ -282,7 +282,7 @@ clobber:
 
 .PHONY: help genpath genfilelist all_jfmt verify_entry_files gen_authors quick_authors \
 	gen_location quick_location gen_years find_missing_links verify_html list_bad_html \
-	untracked any_untracked repo_ready repo_ready_all test entry_index gen_top_html \
+	untracked untracked_all repo_ready repo_ready_all test entry_index gen_top_html \
 	gen_next thanks gen_other_html quick_other_html quick_entry_index find_invalid_json \
 	gen_year_index quick_year_index quick_www www untar_entry_tarball untar_year_tarball \
 	form_entry_tarball form_year_tarball tar gen_status gen_sitemap find_invalid_json \
