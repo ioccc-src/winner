@@ -2,6 +2,8 @@
 #
 # find-invalid-json.sh - find invalid JSON files
 #
+# Scan Git-tracked *.json files by default; -a scans all *.json files.
+#
 # This script was written in 2024 by Cody Boone Ferguson.
 #
 #   "Because sometimes even the IOCCC Judges need some help." :-)
@@ -69,7 +71,7 @@ fi
 
 # set variables referenced in the usage message
 #
-export VERSION="2.0.1 2026-04-26"
+export VERSION="2.0.2 2026-11-30"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -89,12 +91,13 @@ export TOPDIR
 
 # usage
 #
-export USAGE="usage: $0 [-h] [-v level] [-V] [-d topdir]
+export USAGE="usage: $0 [-h] [-v level] [-V] [-a] [-d topdir]
 
 	-h		print help message and exit
 	-v level	set verbosity level (def level: 0)
 	-V		print version string and exit
 
+	-a		scan all *.json files, including untracked and ignored files
 	-d topdir	set topdir (def: $TOPDIR)
 
 Exit codes:
@@ -110,7 +113,8 @@ $NAME version: $VERSION"
 
 # parse command line
 #
-while getopts :hv:Vd:nN flag; do
+ALL_FILES=
+while getopts :hv:Vad:nN flag; do
   case "$flag" in
     h) echo "$USAGE" 1>&2
 	exit 2
@@ -119,6 +123,8 @@ while getopts :hv:Vd:nN flag; do
 	;;
     V) echo "$VERSION"
 	exit 2
+	;;
+    a) ALL_FILES=true
 	;;
     d) TOPDIR="$OPTARG"
 	;;
@@ -212,56 +218,47 @@ if [[ $V_FLAG -ge 3 ]]; then
 fi
 
 
-# create a temporary invalid JSON error message file
+# Collect NUL-delimited paths before scanning so enumeration errors are not
+# lost in a pipeline.
 #
-export TMP_INVALID_JSON=".tmp.$NAME.INVALID_JSON.$$.tmp"
-if [[ $V_FLAG -ge 3 ]]; then
-    echo  "$0: debug[3]: temporary invalid JSON error message file: $TMP_INVALID_JSON" 1>&2
-fi
-if [[ -z $NOOP ]]; then
-    trap 'rm -f $TMP_INVALID_JSON; exit' 0 1 2 3 15
-    rm -f "$TMP_INVALID_JSON"
-    if [[ -e $TMP_INVALID_JSON ]]; then
-	echo "$0: ERROR: cannot remove temporary invalid JSON error message file: $TMP_INVALID_JSON" 1>&2
-	exit 12
+TMP_JSON_LIST=$(mktemp "${TMPDIR:-/tmp}/find-invalid-json.XXXXXX") || {
+    echo "$0: ERROR: cannot create temporary JSON file list" 1>&2
+    exit 10
+}
+trap 'rm -f -- "$TMP_JSON_LIST"' EXIT
+if [[ -n $ALL_FILES ]]; then
+    if ! find . -name .git -type d -prune -o \
+	\( -type f -o -type l \) -name '*.json' -print0 > "$TMP_JSON_LIST"; then
+	echo "$0: ERROR: cannot enumerate JSON files" 1>&2
+	exit 10
     fi
-    :> "$TMP_INVALID_JSON"
-    if [[ ! -e $TMP_INVALID_JSON ]]; then
-	echo "$0: ERROR: cannot create temporary invalid JSON error message file: $TMP_INVALID_JSON" 1>&2
-	exit 13
+else
+    if ! "$GIT_TOOL" ls-files -z -- '*.json' > "$TMP_JSON_LIST"; then
+	echo "$0: ERROR: cannot enumerate tracked JSON files" 1>&2
+	exit 10
     fi
-elif [[ $V_FLAG -ge 3 ]]; then
-    echo "$0: debug[3]: because of -n, temporary invalid JSON error message file is not used: $TMP_INVALID_JSON" 1>&2
 fi
 
-
-# collect JSON files
-find . -name '*.json' -print |
-    # get name of each JSON file
-    while read -r JSON_FILE; do
-	# try parsing JSON file
-	if ! "$JPARSE" "$JSON_FILE" 2>/dev/null; then
-	    echo "$JSON_FILE is invalid JSON"
-	fi
-    # this writes the invalid JSON files to the temporary error file
-    done > "$TMP_INVALID_JSON"
-
-# count the invalid JSON files
-#
-INVALID_JSON_COUNT=$(wc -l < "$TMP_INVALID_JSON" | tr -d ' ')
-export INVALID_JSON_COUNT
-
-
-# report on any invalid JSON files
-#
-if [[ -s $TMP_INVALID_JSON ]]; then
-    sed -e "s;^$TOPDIR/;;" "$TMP_INVALID_JSON" 1>&2
-fi
+INVALID_JSON_COUNT=0
+while IFS= read -r -d '' JSON_FILE; do
+    [[ $JSON_FILE == ./* ]] || JSON_FILE="./$JSON_FILE"
+    # A tracked file can have been deleted in the working tree.
+    [[ -f $JSON_FILE ]] || continue
+    "$JPARSE" "$JSON_FILE" >/dev/null 2>&1
+    status=$?
+    if [[ $status -eq 1 ]]; then
+	printf '%s is invalid JSON\n' "$JSON_FILE" 1>&2
+	((INVALID_JSON_COUNT += 1))
+    elif [[ $status -ne 0 ]]; then
+	echo "$0: ERROR: jparse failed for $JSON_FILE with status $status" 1>&2
+	exit 10
+    fi
+done < "$TMP_JSON_LIST"
 
 
 # All Done!!! All Done!!! -- Jessica Noll, Age 2
 #
-if [[ -s $TMP_INVALID_JSON ]]; then
+if [[ $INVALID_JSON_COUNT -gt 0 ]]; then
     echo "$0: ERROR: $INVALID_JSON_COUNT invalid JSON file(s) found" 1>&2
     exit 1
 fi

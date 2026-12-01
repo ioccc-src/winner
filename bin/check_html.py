@@ -8,6 +8,8 @@ repository-relative path per failing document.
 """
 
 import argparse
+import fnmatch
+import glob
 import json
 import os
 from pathlib import Path
@@ -17,7 +19,7 @@ from urllib.parse import unquote, urlsplit
 
 
 HTML_SUFFIXES = (".html", ".htm", ".xhtml", ".xht")
-VERSION = "1.0.0 2026-11-26"
+VERSION = "1.0.1 2026-11-30"
 # Limit both argument count and argument bytes, leaving room for other options.
 BATCH_SIZE = 100
 BATCH_BYTES = 64 * 1024
@@ -35,26 +37,43 @@ def inside(root, path):
 
 
 def exclusions(root, name):
-    """Read exact topdir-relative exclusions; a single dot disables the list.
+    """Read topdir-relative exclusion patterns; a single dot disables the list.
 
-    Blank lines and comments are ignored. Absolute paths and paths resolving
-    outside the repository are errors rather than silently ignored entries.
+    A leading slash anchors a pattern at topdir. Reject parent components and
+    resolve literal paths so exact exclusions retain their symlink behavior.
     """
     if name == ".":
-        return set()
+        return set(), []
     config = Path(name)
     if not config.is_absolute():
         config = root / config
-    result = set()
+    exact = set()
+    patterns = []
     for line in config.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        path = Path(line)
-        if path.is_absolute():
-            raise ValueError(f"exclusion must be relative to topdir: {line}")
-        result.add(inside(root, root / path))
-    return result
+        path = Path(line.lstrip("/"))
+        if ".." in path.parts:
+            raise ValueError(f"exclusion cannot contain '..': {line}")
+        if glob.has_magic(line):
+            patterns.append(path.parts)
+        else:
+            exact.add(inside(root, root / path))
+    return exact, patterns
+
+
+def matches_pattern(parts, pattern):
+    """Match path components against shell wildcards and recursive ** parts."""
+    if not pattern:
+        return not parts
+    if pattern[0] == "**":
+        return matches_pattern(parts, pattern[1:]) or (
+            bool(parts) and matches_pattern(parts[1:], pattern)
+        )
+    return bool(parts) and fnmatch.fnmatchcase(parts[0], pattern[0]) and (
+        matches_pattern(parts[1:], pattern[1:])
+    )
 
 
 def select_inputs(root, names, excluded, all_files):
@@ -62,7 +81,7 @@ def select_inputs(root, names, excluded, all_files):
 
     Directory walks do not follow directory symlinks. By default only HTML-like
     suffixes are selected; all_files disables this filter. Exclusions and
-    deduplication apply to resolved paths, including explicitly named files.
+    deduplication apply to explicitly named files as well as directory walks.
     """
     selected = {}
     stdin = False
@@ -72,7 +91,13 @@ def select_inputs(root, names, excluded, all_files):
         if not all_files and not path.name.endswith(HTML_SUFFIXES):
             return
         resolved = inside(root, path)
-        if resolved in excluded:
+        exact, patterns = excluded
+        relative = path.relative_to(root).parts
+        resolved_relative = resolved.relative_to(root).parts
+        if resolved in exact or any(
+            matches_pattern(relative, pattern) or matches_pattern(resolved_relative, pattern)
+            for pattern in patterns
+        ):
             return
         if not resolved.is_file():
             raise ValueError(f"not a regular file: {path}")

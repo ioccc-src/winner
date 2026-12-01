@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Regression tests for local Markdown link checking.
+"""Regression tests for Markdown link and JSON file selection.
 
-Each test stages Markdown in a disposable Git repository and checks it through
-the public wrapper, including generated-page, fragment, and ignored-link cases.
+Tests use disposable Git repositories and exercise the public wrappers.
 """
 
+import os
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 
-VERSION = "1.0.0 2026-11-26"
+VERSION = "1.0.1 2026-11-30"
 CHECKER = Path(__file__).resolve().with_name("find-missing-links.sh")
+JSON_CHECKER = CHECKER.with_name("find-invalid-json.sh")
 
 
 class MissingLinksTest(unittest.TestCase):
@@ -135,6 +136,30 @@ class MissingLinksTest(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_all_files_includes_ignored_and_hidden_markdown(self):
+        """Only -a scans untracked and ignored Markdown, not Git metadata."""
+        self.write(".gitignore", "ignored/\n")
+        self.write("index.md", "# About\n")
+        subprocess.run(["git", "add", "--", "index.md", ".gitignore"],
+                       cwd=self.root, check=True)
+        self.write("ignored/bad.md", "[bad](missing-ignored.c)\n")
+        self.write(".hidden/bad.md", "[bad](missing-hidden.c)\n")
+        self.write("untracked.md", "[bad](missing-untracked.c)\n")
+        self.write("ignored/not-markdown.md.bak", "[bad](missing-backup.c)\n")
+        self.write(".git/metadata.md", "[bad](missing-git.c)\n")
+        result = subprocess.run(
+            [str(CHECKER), "-d", str(self.root)], capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = subprocess.run(
+            [str(CHECKER), "-a", "-d", str(self.root)], capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 1, result.stderr)
+        for name in ("missing-ignored.c", "missing-hidden.c", "missing-untracked.c"):
+            self.assertIn(name, result.stderr)
+        self.assertNotIn("missing-backup.c", result.stderr)
+        self.assertNotIn("missing-git.c", result.stderr)
+
     def test_relative_topdir(self):
         """A relative -d path must still identify the selected repository."""
         self.write("index.md", "# About\n")
@@ -144,6 +169,94 @@ class MissingLinksTest(unittest.TestCase):
             cwd=self.root.parent, capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class InvalidJsonTest(unittest.TestCase):
+    """Exercise JSON selection and validation in a disposable Git repository."""
+
+    def setUp(self):
+        """Create a repository without touching the actual site."""
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+
+    def write(self, name, content):
+        """Create a JSON or other fixture under the temporary root."""
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
+    def run_checker(self, *args, env=None):
+        """Return the public script's result for the temporary repository."""
+        return subprocess.run(
+            [str(JSON_CHECKER), *args, "-d", str(self.root)],
+            cwd=self.root, capture_output=True, text=True, env=env,
+        )
+
+    def test_default_and_all_file_selection(self):
+        """Tracked working files are the default; -a also checks ignored files."""
+        self.write(".gitignore", "ignored/\n")
+        self.write("tracked space.json", "{}\n")
+        self.write("deleted.json", "{}\n")
+        subprocess.run(["git", "add", "--", ".gitignore", "tracked space.json", "deleted.json"],
+                       cwd=self.root, check=True)
+        (self.root / "deleted.json").unlink()
+        self.write("ignored/bad.json", "{\n")
+        self.write(".hidden/bad.json", "{\n")
+        self.write("untracked.json", "{\n")
+        self.write("not-json.json.bak", "{\n")
+        self.write(".git/metadata.json", "{\n")
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = self.run_checker("-a")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        for name in ("ignored/bad.json", ".hidden/bad.json", "untracked.json"):
+            self.assertIn(name, result.stderr)
+        self.assertNotIn("metadata.json", result.stderr)
+        self.assertNotIn("not-json.json.bak", result.stderr)
+        self.assertIn("3 invalid JSON file(s)", result.stderr)
+
+        self.write("tracked space.json", "{\n")
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("tracked space.json", result.stderr)
+        self.assertNotIn("untracked.json", result.stderr)
+
+    def test_unusual_tracked_filename_and_parser_failure(self):
+        """Preserve filenames containing newlines and report parser failures."""
+        self.write("line\nbreak.json", "{}\n")
+        subprocess.run(["git", "add", "--", "line\nbreak.json"],
+                       cwd=self.root, check=True)
+        self.assertEqual(self.run_checker().returncode, 0)
+        self.write("line\nbreak.json", "{\n")
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("line\nbreak.json", result.stderr)
+        self.assertIn("1 invalid JSON file(s)", result.stderr)
+
+        fake = self.root / "tools/jparse"
+        self.write("tools/jparse", "#!/bin/sh\n"
+                   'if [ "$1" = -V ]; then echo "jparse version: 2.1.1"; exit 0; fi\n'
+                   "exit 7\n")
+        fake.chmod(0o755)
+        env = os.environ.copy()
+        env["PATH"] = str(fake.parent) + os.pathsep + env["PATH"]
+        result = self.run_checker(env=env)
+        self.assertEqual(result.returncode, 10, result.stderr)
+        self.assertIn("jparse failed", result.stderr)
+
+    def test_empty_tracked_set_and_enumeration_error(self):
+        """No tracked JSON is successful, but an invalid Git root is not."""
+        self.assertEqual(self.run_checker().returncode, 0)
+        # A separate non-repository root must not inherit the fixture's Git index.
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [str(JSON_CHECKER), "-d", directory], cwd=self.root,
+                capture_output=True, text=True,
+            )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("cannot enumerate tracked JSON files", result.stderr)
 
 
 if __name__ == "__main__":

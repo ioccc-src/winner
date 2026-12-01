@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check tracked Markdown links against the local site.
+"""Check Markdown links against the local site.
 
-Pandoc parses each tracked Markdown document so that reference links and heading
+Pandoc parses each selected Markdown document so that reference links and heading
 IDs follow the same Markdown semantics as site generation. Local destinations
 are checked for existence and HTML fragments against generated pages; remote
 URLs are deliberately ignored.
@@ -11,6 +11,7 @@ import argparse
 import datetime
 import fnmatch
 import json
+import os
 import subprocess
 import sys
 from functools import lru_cache
@@ -19,7 +20,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 
-VERSION = "1.0.0 2026-11-26"
+VERSION = "1.0.1 2026-11-30"
 
 
 class Anchors(HTMLParser):
@@ -170,20 +171,32 @@ class Checker:
             if fragment not in self.html_anchors(target):
                 self.error(source, url, f"missing anchor: {fragment}")
 
-    def run(self):
-        """Check links in tracked Markdown and return 1 if any are invalid.
+    def run(self, all_files=False):
+        """Check links in selected Markdown and return 1 if any are invalid.
 
-        Git supplies the source list; Pandoc provides both links and heading
-        identifiers, including resolved reference-style links.
+        Git supplies tracked files by default. All-files mode walks the tree,
+        including hidden and ignored files but excluding Git metadata, without
+        following directory symlinks. Pandoc resolves links and heading IDs.
         """
-        files = subprocess.run(
-            ["git", "ls-files", "-z", "--", "*.md"],
-            cwd=self.root, check=True, capture_output=True,
-        ).stdout.split(b"\0")
-        for name in files:
-            if not name:
-                continue
-            source = self.root / name.decode("utf-8")
+        if all_files:
+            def walk_error(error):
+                """Propagate directory read failures instead of skipping files."""
+                raise error
+
+            files = []
+            for directory, dirs, names in os.walk(self.root, onerror=walk_error):
+                dirs[:] = sorted(name for name in dirs if name != ".git")
+                files.extend(
+                    Path(directory) / name for name in sorted(names)
+                    if name.endswith(".md") and (Path(directory) / name).is_file()
+                )
+        else:
+            names = subprocess.run(
+                ["git", "ls-files", "-z", "--", "*.md"],
+                cwd=self.root, check=True, capture_output=True,
+            ).stdout.split(b"\0")
+            files = [self.root / os.fsdecode(name) for name in names if name]
+        for source in files:
             doc = self.document(source)
             nodes = list(walk(doc))
             headings = {
@@ -200,9 +213,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-V", "--version", action="version", version=VERSION)
     parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument("-a", "--all-files", action="store_true")
     args = parser.parse_args()
     try:
-        return Checker(args.root).run()
+        return Checker(args.root).run(all_files=args.all_files)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f"check_local_links.py: {error}", file=sys.stderr)
         if isinstance(error, subprocess.CalledProcessError) and error.stderr:
