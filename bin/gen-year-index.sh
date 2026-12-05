@@ -106,7 +106,7 @@ export LC_ALL="C"
 
 # set variables referenced in the usage message
 #
-export VERSION="2.5.0 2026-11-26"
+export VERSION="2.5.1 2026-12-04"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -462,14 +462,21 @@ fi
 
 # Both modes must account for the tools, templates, year data and build records.
 #
-# shellcheck source=bin/quick-deps.sh
+# shellcheck source=bin/quick-deps.sh disable=SC1091
 . bin/quick-deps.sh || { echo "$0: ERROR: cannot load bin/quick-deps.sh" 1>&2; exit 1; }
+trap 'quick_html_abort' EXIT
 if [[ -n $QUICK_MODE ]]; then
     NEEDS_UPDATE=""
     UPDATE_INDEX=""
     UPDATE_RULES=""
     UPDATE_GUIDELINES=""
     UPDATE_CHALLENGE=""
+else
+    # Full builds must regenerate every page, even if a cache record matches.
+    UPDATE_INDEX="true"
+    [[ -s $YYYY/rules.md ]] && UPDATE_RULES="true"
+    [[ -s $YYYY/guidelines.md ]] && UPDATE_GUIDELINES="true"
+    [[ -s $YYYY/challenge.md ]] && UPDATE_CHALLENGE="true"
 fi
 if ! quick_html_current "$YYYY/index.html" "$README_FILE" "$README_FILE" "$DOT_YEAR" \
     "$YYYY"/*/.entry.json "$YYYY"/*/.path "$0" bin/subst.year-index.sh bin/subst.year-navbar.awk \
@@ -569,7 +576,9 @@ if [[ -z $NOOP ]]; then
     # possibly update YYYY index.html
     #
     if [[ -n $UPDATE_INDEX ]]; then
-	quick_html_invalidate "$YYYY/index.html" || exit 1
+	quick_html_invalidate "$YYYY/index.html" "$README_FILE" "$README_FILE" "$DOT_YEAR" \
+	    "$YYYY"/*/.entry.json "$YYYY"/*/.path "$0" bin/subst.year-index.sh bin/subst.year-navbar.awk \
+	    bin/output-year-index.sh bin/jval-wrapper.sh || exit 1
 
 	# update YYYY index.html
 	#
@@ -588,7 +597,6 @@ if [[ -z $NOOP ]]; then
 
 	# Mark successfully generated output current even when its contents did not change.
 	#
-	touch "$YYYY/index.html" || exit 1
 	quick_html_record "$YYYY/index.html" "$README_FILE" || exit 1
 
     # case: YYYY index.html does not need to be updated
@@ -616,7 +624,7 @@ if [[ -z $NOOP ]]; then
     # possibly update YYYY rules.html
     #
     if [[ -n $UPDATE_RULES ]]; then
-	quick_html_invalidate "$YYYY/rules.html" || exit 1
+	quick_html_invalidate "$YYYY/rules.html" "$YYYY/rules.md" "$YYYY/rules.md" "$0" || exit 1
 
 	# update YYYY rules.html
 	#
@@ -635,7 +643,6 @@ if [[ -z $NOOP ]]; then
 
 	# Mark successfully generated output current even when its contents did not change.
 	#
-	touch "$YYYY/rules.html" || exit 1
 	quick_html_record "$YYYY/rules.html" "$YYYY/rules.md" || exit 1
 
     # case: YYYY index.html does not need to be updated
@@ -663,7 +670,7 @@ if [[ -z $NOOP ]]; then
     # possibly update YYYY guidelines.html
     #
     if [[ -n $UPDATE_GUIDELINES ]]; then
-	quick_html_invalidate "$YYYY/guidelines.html" || exit 1
+	quick_html_invalidate "$YYYY/guidelines.html" "$YYYY/guidelines.md" "$YYYY/guidelines.md" "$0" || exit 1
 
 	# update YYYY guidelines.html
 	#
@@ -682,7 +689,6 @@ if [[ -z $NOOP ]]; then
 
 	# Mark successfully generated output current even when its contents did not change.
 	#
-	touch "$YYYY/guidelines.html" || exit 1
 	quick_html_record "$YYYY/guidelines.html" "$YYYY/guidelines.md" || exit 1
 
     # case: YYYY index.html does not need to be updated
@@ -710,7 +716,8 @@ if [[ -z $NOOP ]]; then
     # possibly update YYYY challenge.html
     #
     if [[ -n $UPDATE_CHALLENGE ]]; then
-	quick_html_invalidate "$YYYY/challenge.html" || exit 1
+	quick_html_invalidate "$YYYY/challenge.html" "$YYYY/challenge.md" "$YYYY/challenge.md" \
+	    "$0" bin/subst.year-challenge.sh || exit 1
 
 	# update YYYY challenge.html
 	#
@@ -729,7 +736,6 @@ if [[ -z $NOOP ]]; then
 
 	# Mark successfully generated output current even when its contents did not change.
 	#
-	touch "$YYYY/challenge.html" || exit 1
 	quick_html_record "$YYYY/challenge.html" "$YYYY/challenge.md" || exit 1
 
     # case: YYYY index.html does not need to be updated

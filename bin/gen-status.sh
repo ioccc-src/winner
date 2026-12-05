@@ -104,7 +104,7 @@ export LC_ALL="C"
 
 # set variables referenced in the usage message
 #
-export VERSION="2.2.0 2026-11-16"
+export VERSION="2.2.1 2026-12-04"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -995,6 +995,36 @@ if [[ -n $DO_NOT_PROCESS ]]; then
     exit 0
 fi
 
+# The default status output is also produced by gen-top-html.sh. Use its
+# provenance when the conversion options match, so quick builds can reuse it.
+function status_html_cache
+{
+    local action="$1"
+    if [[ $TAGLINE == bin/gen-status.sh && $DOCROOT_SLASH == ./ &&
+	  $SITE_URL == https://www.ioccc.org && ${#TOOL_OPTION[@]} -eq 8 ]]; then
+	# Consumed by the sourced quick-deps.sh helper.
+	# shellcheck disable=SC2034
+	local QUICK_HTML_GENERATOR="bin/gen-top-html.sh" TAGLINE="bin/gen-top-html.sh"
+	local -a TOOL_OPTION=(-v "$V_FLAG" -t "$TAGLINE" -D "$DOCROOT_SLASH")
+	if [[ $action == invalidate ]]; then
+	    quick_html_invalidate "$STATUS_HTML" "$STATUS_MD" "$STATUS_MD" \
+		bin/gen-top-html.sh "$STATUS_JSON" bin/status2html.sh
+	else
+	    if ! quick_html_current "$STATUS_HTML" "$STATUS_MD" "$STATUS_MD" \
+		bin/gen-top-html.sh "$STATUS_JSON" bin/status2html.sh; then
+		# Consumed by quick_html_record in quick-deps.sh.
+		# shellcheck disable=SC2034
+		QUICK_HTML_PRESERVE=""
+	    fi
+	    quick_html_record "$STATUS_HTML" "$STATUS_MD"
+	fi
+    elif [[ $action == invalidate ]]; then
+	quick_html_invalidate "$STATUS_HTML"
+    else
+	quick_html_record "$STATUS_HTML" "$STATUS_MD"
+    fi
+}
+
 
 # create a temporary status.json file
 #
@@ -1003,8 +1033,10 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo  "$0: debug[3]: temporary status.json file: $TMP_STATUS_JSON" 1>&2
 fi
 if [[ -z $NOOP ]]; then
-    trap 'rm -f $TMP_STATUS_JSON $TMP_RULES_MD' EXIT
-    trap 'rm -f $TMP_STATUS_JSON $TMP_RULES_MD; exit 1' 1 2 3 15
+    # shellcheck source=bin/quick-deps.sh disable=SC1091
+    . bin/quick-deps.sh || { echo "$0: ERROR: cannot load bin/quick-deps.sh" 1>&2; exit 1; }
+    trap 'quick_html_abort; rm -f -- "$TMP_STATUS_JSON" "$TMP_RULES_MD"' EXIT
+    status_html_cache invalidate || exit 1
     rm -f "$TMP_STATUS_JSON"
     if [[ -e $TMP_STATUS_JSON ]]; then
 	echo "$0: ERROR: cannot remove temporary status.json file: $TMP_STATUS_JSON" 1>&2
@@ -1148,7 +1180,9 @@ if [[ -z $NOOP ]]; then
 	     "status.md $STATUS_HTML" \
 	     "failed, error: $status" 1>&2
 	exit 24
-    elif [[ $V_FLAG -ge 3 ]]; then
+    fi
+    status_html_cache record || exit 1
+    if [[ $V_FLAG -ge 3 ]]; then
 	echo "$0: debug[3]: now up to date: $STATUS_HTML" 1>&2
     fi
 
@@ -1195,6 +1229,7 @@ if [[ -z $NOOP ]]; then
 
 	# case: rules.md changed, update the file
 	#
+	quick_html_invalidate "$RULES_HTML" || exit 1
 	if [[ $V_FLAG -ge 5 ]]; then
             echo "$0: debug[5]: mv -f -- $TMP_RULES_MD $RULES_MD" 1>&2
         fi
@@ -1207,6 +1242,7 @@ if [[ -z $NOOP ]]; then
         fi
 	if [[ $status -ne 0 ]]; then
             echo "$0: ERROR: mv -f -- $TMP_RULES_MD $RULES_MD failed, error code: $status" 1>&2
+	    exit 27
 	elif [[ $V_FLAG -ge 1 ]]; then
             echo "$0: debug[1]: built replaced rules.md: $RULES_MD" 1>&2
 	fi
@@ -1235,7 +1271,9 @@ if [[ -z $NOOP ]]; then
 		 "next/rules.md $RULES_HTML" \
 		 "failed, error: $status" 1>&2
 	    exit 28
-	elif [[ $V_FLAG -ge 3 ]]; then
+	fi
+	quick_html_record "$RULES_HTML" "$RULES_MD" || exit 1
+	if [[ $V_FLAG -ge 3 ]]; then
 	    echo "$0: debug[3]: rules.md now up to date: $RULES_MD" 1>&2
 	fi
     fi

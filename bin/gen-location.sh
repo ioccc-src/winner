@@ -104,7 +104,7 @@ export LC_ALL="C"
 
 # set variables referenced in the usage message
 #
-export VERSION="2.5.0 2026-11-26"
+export VERSION="2.5.2 2026-12-04"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -493,16 +493,18 @@ fi
 #
 # Check location metadata, author metadata, and the generator tools.
 #
-# shellcheck source=bin/quick-deps.sh
+# shellcheck source=bin/quick-deps.sh disable=SC1091
 . bin/quick-deps.sh || { echo "$0: ERROR: cannot load bin/quick-deps.sh" 1>&2; exit 1; }
+trap 'quick_html_abort' EXIT
 if [[ -n $QUICK_MODE ]]; then
-    if quick_html_current "$LOCATION_HTML" location.md "$AUTHOR_DIR" "$AUTHOR_DIR"/*.json \
+    if quick_html_current "$LOCATION_HTML" location.md "$AUTHOR_DIR"/*.json \
 	 "$0" "$JVAL_WRAPPER" "$LOCATION_TOOL"; then
 	exit 0
     fi
 fi
 if [[ -z $NOOP ]]; then
-    quick_html_invalidate "$LOCATION_HTML" || exit 1
+    quick_html_invalidate "$LOCATION_HTML" location.md "$AUTHOR_DIR"/*.json \
+	"$0" "$JVAL_WRAPPER" "$LOCATION_TOOL" || exit 1
 fi
 
 
@@ -513,8 +515,8 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo  "$0: debug[3]: temporary location markdown file: $TMP_LOC_MD" 1>&2
 fi
 if [[ -z $NOOP ]]; then
-    trap 'rm -f $TMP_LOC_MD $TMP_LOC_WORD_HANDLE_NAME_SET $TMP_LOC_COUNT; exit 1' 1 2 3 15
-    trap 'rm -f $TMP_LOC_MD $TMP_LOC_WORD_HANDLE_NAME_SET $TMP_LOC_COUNT' EXIT
+    trap 'quick_html_abandon; exit 1' 1 2 3 15
+    trap 'quick_html_abort; rm -f $TMP_LOC_MD $TMP_LOC_WORD_HANDLE_NAME_SET $TMP_LOC_COUNT' EXIT
     rm -f "$TMP_LOC_MD"
     if [[ -e $TMP_LOC_MD ]]; then
 	echo "$0: ERROR: cannot remove temporary location markdown file: $TMP_LOC_MD" 1>&2
@@ -807,7 +809,6 @@ if [[ -z $NOOP ]]; then
     # Mark successfully generated output current even when its contents did not change.
     #
     if [[ $status -eq 0 ]]; then
-	touch "$LOCATION_HTML" || exit 1
 	quick_html_record "$LOCATION_HTML" location.md || exit 1
     fi
 

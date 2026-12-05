@@ -2,7 +2,7 @@
 #
 # gen-other-html.sh - generate entry HTML files from markdown other than README.md to index.html HTML files
 #
-# Copyright (c) 2024 by Landon Curt Noll.  All Rights Reserved.
+# Copyright (c) 2024,2026 by Landon Curt Noll.  All Rights Reserved.
 #
 # Permission to use, copy, modify, and distribute this software and
 # its documentation for any purpose and without fee is hereby granted,
@@ -104,7 +104,7 @@ export LC_ALL="C"
 
 # set variables referenced in the usage message
 #
-export VERSION="2.3.0 2026-11-26"
+export VERSION="2.3.3 2026-12-04"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -452,7 +452,7 @@ fi
 
 # Load the shared per-output prerequisite and record helpers.
 #
-# shellcheck source=bin/quick-deps.sh
+# shellcheck source=bin/quick-deps.sh disable=SC1091
 . bin/quick-deps.sh || { echo "$0: ERROR: cannot load bin/quick-deps.sh" 1>&2; exit 1; }
 
 # process each year
@@ -618,7 +618,11 @@ for YYYY in $(< "$TOP_FILE"); do
 
 	# process all markdown files that are NOT README.md (nor remarks.md) for this entry
 	#
-	find "$YYYY_DIR" -type f -name '*.md' ! -name README.md ! -name remarks.md | while read -r MD_FILE; do
+	find "$YYYY_DIR" -type f -name '*.md' ! -name README.md ! -name remarks.md | {
+	while read -r MD_FILE; do
+	    # This pipeline loop runs in a subshell and owns its page markers.
+	    trap 'status=$?; quick_html_abort || status=1; exit "$status"' EXIT
+	    trap 'exit 1' HUP INT TERM
 
 	    # determine HTML filename
 	    #
@@ -655,7 +659,7 @@ for YYYY in $(< "$TOP_FILE"); do
 	    # run the OTHERMD2HTML_SH tool unless -n
 	    #
 	    if [[ -z $NOOP ]]; then
-		if ! quick_html_invalidate "$HTML_FILE"; then
+		if ! quick_html_invalidate "$HTML_FILE" "$MD_FILE" "$MD_FILE" "$0" "$OTHERMD2HTML_SH"; then
 		    echo "1" > "$TMP_EXIT_CODE"
 		    continue
 		fi
@@ -668,6 +672,7 @@ for YYYY in $(< "$TOP_FILE"); do
 		"$OTHERMD2HTML_SH" "${TOOL_OPTION[@]}" -- "$MD_FILE"
 		status="$?"
 		if [[ $status -ne 0 ]]; then
+		    quick_html_abort || exit 1
 		    echo "$0: ERROR: tool: $OTHERMD2HTML_SH ${TOOL_OPTION[*]} -- $MD_FILE" \
 			 "failed, error: $status" 1>&2
 		    EXIT_CODE="1"  # exit 1
@@ -676,7 +681,8 @@ for YYYY in $(< "$TOP_FILE"); do
 		    continue
 		fi
 
-		if ! touch "$HTML_FILE" || ! quick_html_record "$HTML_FILE" "$MD_FILE"; then
+		if ! quick_html_record "$HTML_FILE" "$MD_FILE"; then
+		    quick_html_abort || exit 1
 		    echo "$0: ERROR: unable to record build for $HTML_FILE" 1>&2
 		    echo "1" > "$TMP_EXIT_CODE"
 		    continue
@@ -689,6 +695,16 @@ for YYYY in $(< "$TOP_FILE"); do
 		     "$MD_FILE $HTML_FILE" 1>&2
 	    fi
 	done
+	# Explicit exit also runs the subshell's EXIT cleanup after a normal loop.
+	exit "$?"
+	}
+	# The loop runs in a subshell: an early exit or failed cleanup may not
+	# have updated the shared flag. Also propagate a failed find command.
+	status_codes=("${PIPESTATUS[@]}")
+	if [[ ${status_codes[*]} =~ [1-9] ]]; then
+	    echo "$0: ERROR: markdown processing failed for $YYYY_DIR, statuses: ${status_codes[*]}" 1>&2
+	    echo "1" > "$TMP_EXIT_CODE" || exit 1
+	fi
     done
 done
 EXIT_CODE=$(< "$TMP_EXIT_CODE")

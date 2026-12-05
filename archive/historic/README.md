@@ -72,7 +72,7 @@ as well as a newer version of 2012/tromp hint files.
 For your convenience we keep an archive of the zip2 compressed
 tarballs as found in the [Internet Archive Wayback
 Machine](https://web.archive.org) as of [2022 Dec
-28)(https://web.archive.org/web/20201228005211/https://www.ioccc.org/).
+28](https://web.archive.org/web/20201228005211/https://www.ioccc.org/).
 
 
 ## How to unpack

@@ -106,7 +106,7 @@ export LC_ALL="C"
 
 # set variables referenced in the usage message
 #
-export VERSION="2.7.0 2026-11-26"
+export VERSION="2.7.2 2026-12-04"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -700,29 +700,34 @@ fi
 
 # Follow the year manifests so missing data is still reported by the generator.
 #
-# shellcheck source=bin/quick-deps.sh
+# shellcheck source=bin/quick-deps.sh disable=SC1091
 . bin/quick-deps.sh || { echo "$0: ERROR: cannot load bin/quick-deps.sh" 1>&2; exit 1; }
+trap 'quick_html_abort' EXIT
+QUICK_INPUTS=("$0" "$JVAL_WRAPPER")
+QUICK_INVALID=""
+while read -r YYYY; do
+    QUICK_INPUTS+=("$YYYY/.year")
+    [[ -e $YYYY/$YYYY.tar.bz2 ]] || QUICK_INVALID="true"
+    if [[ -r $YYYY/.year ]]; then
+	while read -r YYYY_DIR; do
+	    QUICK_INPUTS+=("$YYYY_DIR/.entry.json")
+	    # README contents do not affect years.html, but missing files must
+	    # still be validated by the full generator.
+	    [[ -s $YYYY_DIR/README.md ]] || QUICK_INVALID="true"
+	done < "$YYYY/.year"
+    fi
+done < "$TOP_FILE"
 if [[ -n $QUICK_MODE ]]; then
-    QUICK_INPUTS=("$0" "$JVAL_WRAPPER")
-    QUICK_INVALID=""
-    while read -r YYYY; do
-	QUICK_INPUTS+=("$YYYY/.year")
-	[[ -e $YYYY/$YYYY.tar.bz2 ]] || QUICK_INVALID="true"
-	if [[ -r $YYYY/.year ]]; then
-	    while read -r YYYY_DIR; do
-		QUICK_INPUTS+=("$YYYY_DIR/.entry.json")
-		# README contents do not affect years.html, but missing files must
-		# still be validated by the full generator.
-		[[ -s $YYYY_DIR/README.md ]] || QUICK_INVALID="true"
-	    done < "$YYYY/.year"
-	fi
-    done < "$TOP_FILE"
     if [[ -z $QUICK_INVALID ]] && quick_html_current "$YEARS_HTML" years.md "${QUICK_INPUTS[@]}"; then
 	exit 0
     fi
 fi
 if [[ -z $NOOP ]]; then
-    quick_html_invalidate "$YEARS_HTML" || exit 1
+    if [[ -z $QUICK_INVALID ]]; then
+	quick_html_invalidate "$YEARS_HTML" years.md "${QUICK_INPUTS[@]}" || exit 1
+    else
+	quick_html_invalidate "$YEARS_HTML" || exit 1
+    fi
 fi
 
 
@@ -733,8 +738,8 @@ if [[ $V_FLAG -ge 3 ]]; then
     echo  "$0: debug[3]: temporary years markdown file: $TMP_YEARS_MD" 1>&2
 fi
 if [[ -z $NOOP ]]; then
-    trap 'rm -f $TMP_YEARS_MD' EXIT
-    trap 'rm -f $TMP_YEARS_MD; exit 1' 1 2 3 15
+    trap 'quick_html_abort; rm -f $TMP_YEARS_MD' EXIT
+    trap 'quick_html_abandon; exit 1' 1 2 3 15
     rm -f "$TMP_YEARS_MD"
     if [[ -e $TMP_YEARS_MD ]]; then
 	echo "$0: ERROR: cannot remove temporary years markdown file: $TMP_YEARS_MD" 1>&2
@@ -1179,7 +1184,6 @@ if [[ -z $NOOP && $EXIT_CODE -eq 0 ]]; then
 	EXIT_CODE="1"  # exit 1
 	echo "$0: Warning: EXIT_CODE set to: $EXIT_CODE" 1>&2
     else
-	touch "$YEARS_HTML" || exit 1
 	quick_html_record "$YEARS_HTML" years.md || exit 1
     fi
 

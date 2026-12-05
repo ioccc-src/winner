@@ -2,16 +2,11 @@
 #
 # quick-readme2index.sh - quickly determine if readme2index.sh needs to be run
 #
-# If YYYY/dir/.entry.json exists and was modified newer than
-# YYYY/dir/index.html or if YYYY/dir/index.html does not exist,
-# then we will form YYYY/dir/index.html using the bin/md2html.sh tool.
+# Generate YYYY/dir/index.html when it is missing or its build record no
+# longer matches the output, options, or prerequisites. Unchanged generated
+# content is left untouched, even when the record must be updated.
 #
-# If YYYY/dir/.entry.json does not exist, then an error will thrown.
-#
-# If YYYY/dir/.entry.json exists and was modified the same or older than
-# YYYY/dir/index.html, then nothing will happen.
-#
-# Copyright (c) 2024 by Landon Curt Noll.  All Rights Reserved.
+# Copyright (c) 2024,2026 by Landon Curt Noll.  All Rights Reserved.
 #
 # Permission to use, copy, modify, and distribute this software and
 # its documentation for any purpose and without fee is hereby granted,
@@ -113,7 +108,7 @@ export LC_ALL="C"
 
 # set variables referenced in the usage message
 #
-export VERSION="2.3.0 2026-11-26"
+export VERSION="2.3.1 2026-12-04"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -611,8 +606,9 @@ if [[ $V_FLAG -ge 5 ]]; then
     ls -lRt -- "$INDEX_PATH" "$ENTRY_JSON" "$README_PATH" 2>/dev/null
     echo "$0: debug[5]: listing of important files, if they exist, ends above" 1>&2
 fi
-# shellcheck source=bin/quick-deps.sh
+# shellcheck source=bin/quick-deps.sh disable=SC1091
 . bin/quick-deps.sh || { echo "$0: ERROR: cannot load bin/quick-deps.sh" 1>&2; exit 1; }
+trap 'quick_html_abort' EXIT
 # Only the authors named by this entry affect its generated author section.
 #
 AUTHOR_HANDLES=$(bin/jval-wrapper.sh -b -q -P -- "$ENTRY_JSON" './/author_handle')
@@ -657,15 +653,6 @@ if [[ -z $NOOP ]]; then
 	EXIT_CODE="1"  # exit 1
 	echo "$0: Warning: EXIT_CODE set to: $EXIT_CODE" 1>&2
 	exit "$EXIT_CODE"
-    fi
-    if [[ $V_FLAG -ge 5 ]]; then
-	echo "$0: debug[5]: about to: touch $INDEX_PATH" 1>&2
-    fi
-    touch "$INDEX_PATH"
-    status="$?"
-    if [[ $status -ne 0 ]]; then
-	echo "$0: Warning: unable to touch $INDEX_PATH,  error: $status" 1>&2
-	exit 1
     fi
     quick_html_record "$INDEX_PATH" "$README_PATH" || exit 1
     if [[ $V_FLAG -ge 3 ]]; then

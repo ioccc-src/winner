@@ -124,7 +124,7 @@ export LC_ALL="C"
 
 # set variables referenced in the usage message
 #
-export VERSION="2.3.0 2026-11-26"
+export VERSION="2.3.1 2026-12-04"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -539,8 +539,9 @@ fi
 
 # Load the shared per-output prerequisite and record helpers.
 #
-# shellcheck source=bin/quick-deps.sh
+# shellcheck source=bin/quick-deps.sh disable=SC1091
 . bin/quick-deps.sh || { echo "$0: ERROR: cannot load bin/quick-deps.sh" 1>&2; exit 1; }
+trap 'quick_html_abort' EXIT
 
 
 # process the entire markdown set
@@ -597,31 +598,42 @@ if (( ${#TOP_MD_SELECT_SET[@]} )); then
 	    HTML_FILE="archive/historic/index.html"
 	fi
 
+	# Match gen-status.sh's default output and track its data dependencies.
+	PAGE_OPTION=()
+	MATCH_OPTION=(-m "$MD_FILE")
+	PAGE_INPUTS=()
+	if [[ $MD_FILE == status.md ]]; then
+	    PAGE_INPUTS=(status.json bin/status2html.sh)
+	    if [[ $TAGLINE == bin/gen-top-html.sh ]]; then
+		PAGE_OPTION=(-t bin/gen-status.sh)
+		MATCH_OPTION=()
+	    fi
+	fi
 	# A quick build checks each selected output independently.
 	#
-	if [[ -n $QUICK_MODE ]] && quick_html_current "$HTML_FILE" "$MD_FILE" "$MD_FILE" "$0"; then
+	if [[ -n $QUICK_MODE ]] && quick_html_current "$HTML_FILE" "$MD_FILE" "$MD_FILE" "$0" "${PAGE_INPUTS[@]}"; then
 	    continue
 	fi
 
 	# use the md2html.sh tool to form the HTML file, unless -n
 	#
 	if [[ -z $NOOP ]]; then
-	    quick_html_invalidate "$HTML_FILE" || exit 1
+	    quick_html_invalidate "$HTML_FILE" "$MD_FILE" "$MD_FILE" "$0" "${PAGE_INPUTS[@]}" || exit 1
 	    if [[ $V_FLAG -ge 1 ]]; then
 		echo "$0: debug[1]: about to run: $MD2HTML_SH -U $SITE_URL/$HTML_FILE ${TOOL_OPTION[*]}" \
-		     "-m $MD_FILE -- $MD_FILE $HTML_FILE" 1>&2
+		     "${PAGE_OPTION[*]} ${MATCH_OPTION[*]} -- $MD_FILE $HTML_FILE" 1>&2
 	    fi
-	    "$MD2HTML_SH" -U "$SITE_URL/$HTML_FILE" "${TOOL_OPTION[@]}" \
-		-m "$MD_FILE" -- "$MD_FILE" "$HTML_FILE"
+	    "$MD2HTML_SH" -U "$SITE_URL/$HTML_FILE" "${TOOL_OPTION[@]}" "${PAGE_OPTION[@]}" \
+		"${MATCH_OPTION[@]}" -- "$MD_FILE" "$HTML_FILE"
 	    status="$?"
 	    if [[ $status -ne 0 ]]; then
+		quick_html_abort || exit 1
 		echo "$0: ERROR: md2html.sh: $MD2HTML_SH -U $SITE_URL/$HTML_FILE ${TOOL_OPTION[*]}" \
-		     "-m $MD_FILE -- $MD_FILE $HTML_FILE" \
+		     "${PAGE_OPTION[*]} ${MATCH_OPTION[*]} -- $MD_FILE $HTML_FILE" \
 		     "failed, error: $status" 1>&2
 		EXIT_CODE="1"  # exit 1
 		echo "$0: Warning: EXIT_CODE set to: $EXIT_CODE" 1>&2
 	    else
-		touch "$HTML_FILE" || exit 1
 		quick_html_record "$HTML_FILE" "$MD_FILE" || exit 1
 		if [[ $V_FLAG -ge 3 ]]; then
 		    echo "$0: debug[3]: now up to date: $HTML_FILE" 1>&2
@@ -632,7 +644,7 @@ if (( ${#TOP_MD_SELECT_SET[@]} )); then
 	#
 	elif [[ $V_FLAG -ge 5 ]]; then
 	    echo "$0: debug[5]: because of -n, did not run: $MD2HTML_SH -U $SITE_URL/$HTML_FILE ${TOOL_OPTION[*]}" \
-		 "-m $MD_FILE -- $MD_FILE $HTML_FILE" 1>&2
+		 "${PAGE_OPTION[*]} ${MATCH_OPTION[*]} -- $MD_FILE $HTML_FILE" 1>&2
 	fi
     done
 else
@@ -687,31 +699,42 @@ else
 	    HTML_FILE="archive/historic/index.html"
 	fi
 
+	# Match gen-status.sh's default output and track its data dependencies.
+	PAGE_OPTION=()
+	MATCH_OPTION=(-m "$MD_FILE")
+	PAGE_INPUTS=()
+	if [[ $MD_FILE == status.md ]]; then
+	    PAGE_INPUTS=(status.json bin/status2html.sh)
+	    if [[ $TAGLINE == bin/gen-top-html.sh ]]; then
+		PAGE_OPTION=(-t bin/gen-status.sh)
+		MATCH_OPTION=()
+	    fi
+	fi
 	# A quick build checks each output independently.
 	#
-	if [[ -n $QUICK_MODE ]] && quick_html_current "$HTML_FILE" "$MD_FILE" "$MD_FILE" "$0"; then
+	if [[ -n $QUICK_MODE ]] && quick_html_current "$HTML_FILE" "$MD_FILE" "$MD_FILE" "$0" "${PAGE_INPUTS[@]}"; then
 	    continue
 	fi
 
 	# use the md2html.sh tool to form the HTML file, unless -n
 	#
 	if [[ -z $NOOP ]]; then
-	    quick_html_invalidate "$HTML_FILE" || exit 1
+	    quick_html_invalidate "$HTML_FILE" "$MD_FILE" "$MD_FILE" "$0" "${PAGE_INPUTS[@]}" || exit 1
 	    if [[ $V_FLAG -ge 1 ]]; then
 		echo "$0: debug[1]: about to run: $MD2HTML_SH -U $SITE_URL/$HTML_FILE ${TOOL_OPTION[*]}" \
-		     "-m $MD_FILE -- $MD_FILE $HTML_FILE" 1>&2
+		     "${PAGE_OPTION[*]} ${MATCH_OPTION[*]} -- $MD_FILE $HTML_FILE" 1>&2
 	    fi
-	    "$MD2HTML_SH" -U "$SITE_URL/$HTML_FILE" "${TOOL_OPTION[@]}" \
-		-m "$MD_FILE" -- "$MD_FILE" "$HTML_FILE"
+	    "$MD2HTML_SH" -U "$SITE_URL/$HTML_FILE" "${TOOL_OPTION[@]}" "${PAGE_OPTION[@]}" \
+		"${MATCH_OPTION[@]}" -- "$MD_FILE" "$HTML_FILE"
 	    status="$?"
 	    if [[ $status -ne 0 ]]; then
+		quick_html_abort || exit 1
 		echo "$0: ERROR: md2html.sh: $MD2HTML_SH -U $SITE_URL/$HTML_FILE ${TOOL_OPTION[*]}" \
-		     "-m $MD_FILE -- $MD_FILE $HTML_FILE" \
+		     "${PAGE_OPTION[*]} ${MATCH_OPTION[*]} -- $MD_FILE $HTML_FILE" \
 		     "failed, error: $status" 1>&2
 		EXIT_CODE="1"  # exit 1
 		echo "$0: Warning: EXIT_CODE set to: $EXIT_CODE" 1>&2
 	    else
-		touch "$HTML_FILE" || exit 1
 		quick_html_record "$HTML_FILE" "$MD_FILE" || exit 1
 		if [[ $V_FLAG -ge 3 ]]; then
 		    echo "$0: debug[3]: now up to date: $HTML_FILE" 1>&2
@@ -722,7 +745,7 @@ else
 	#
 	elif [[ $V_FLAG -ge 5 ]]; then
 	    echo "$0: debug[5]: because of -n, did not run: $MD2HTML_SH -U $SITE_URL/$HTML_FILE ${TOOL_OPTION[*]}" \
-		 "-m $MD_FILE -- $MD_FILE $HTML_FILE" 1>&2
+		 "${PAGE_OPTION[*]} ${MATCH_OPTION[*]} -- $MD_FILE $HTML_FILE" 1>&2
 	fi
     done
 fi

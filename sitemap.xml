@@ -17002,19 +17002,19 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/archive/historic/index.html</loc>
-    <lastmod>2026-12-01T19:19:17+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/archive/historic/index.html</loc>
-    <lastmod>2026-12-01T19:19:17+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/archive/historic/README.md</loc>
-    <lastmod>2026-05-04T08:45:10+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/archive/historic/README.md</loc>
-    <lastmod>2026-05-04T08:45:10+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/author/Aaron_Grothe.json</loc>
@@ -17758,7 +17758,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/authors.html</loc>
-    <lastmod>2026-12-04T04:07:03+00:00</lastmod>
+    <lastmod>2026-12-04T06:48:52+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/author/Simon_Henniger.json</loc>
@@ -17906,7 +17906,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/check_html.py</loc>
-    <lastmod>2026-12-01T08:00:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/check_html.sh</loc>
@@ -17914,7 +17914,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/check_local_links.py</loc>
-    <lastmod>2026-12-01T08:00:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/chk-entry.sh</loc>
@@ -17938,11 +17938,11 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/exclude.cfg</loc>
-    <lastmod>2026-12-01T08:00:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/filelist.entry.json.awk</loc>
-    <lastmod>2026-04-28T05:25:11+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/filelist.entry.json.sh</loc>
@@ -17950,7 +17950,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/find-invalid-json.sh</loc>
-    <lastmod>2026-12-01T08:00:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/find-missing-links.sh</loc>
@@ -17962,15 +17962,15 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/gen-authors.sh</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/gen-location.sh</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/gen-other-html.sh</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/gen-readme.sh</loc>
@@ -17982,31 +17982,43 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/gen-status.sh</loc>
-    <lastmod>2026-11-17T05:54:14+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/gen-top-html.sh</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/gen-year-index.sh</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/gen-years.sh</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
+</url>
+<url>
+    <loc>https://www.ioccc.org/bin/html_cache.py</loc>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
+</url>
+<url>
+    <loc>https://www.ioccc.org/bin/html-locks.py</loc>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/html.sed</loc>
-    <lastmod>2025-01-10T06:06:40+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
+</url>
+<url>
+    <loc>https://www.ioccc.org/bin/html-signatures.sh</loc>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/index.html</loc>
-    <lastmod>2026-12-01T19:19:18+00:00</lastmod>
+    <lastmod>2026-12-05T07:05:36+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/index.html</loc>
-    <lastmod>2026-12-01T19:19:18+00:00</lastmod>
+    <lastmod>2026-12-05T07:05:36+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/jfmt-wrapper.sh</loc>
@@ -18022,15 +18034,15 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/manifest.csv.entry.awk</loc>
-    <lastmod>2025-05-18T11:09:29+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/manifest.entry.json.awk</loc>
-    <lastmod>2025-05-18T11:09:29+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/md2html.cfg</loc>
-    <lastmod>2026-06-12T00:00:33+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/md2html.sh</loc>
@@ -18070,23 +18082,27 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/quick-deps.sh</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/quick-readme2index.sh</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/readme2index.sh</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/README.md</loc>
-    <lastmod>2026-12-01T08:00:53+00:00</lastmod>
+    <lastmod>2026-12-05T07:05:36+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/README.md</loc>
-    <lastmod>2026-12-01T08:00:53+00:00</lastmod>
+    <lastmod>2026-12-05T07:05:36+00:00</lastmod>
+</url>
+<url>
+    <loc>https://www.ioccc.org/bin/restore-lastmod.py</loc>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/sgi.sh</loc>
@@ -18110,7 +18126,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/subst.entry-navbar.awk</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/subst.year-challenge.sh</loc>
@@ -18122,7 +18138,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/subst.year-navbar.awk</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/tar-entry.sh</loc>
@@ -18134,19 +18150,23 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/test_check_html.py</loc>
-    <lastmod>2026-12-01T08:00:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/test_missing_links.py</loc>
-    <lastmod>2026-12-01T08:00:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/test_navbar_awk.py</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/test_quick_deps.py</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
+</url>
+<url>
+    <loc>https://www.ioccc.org/bin/test_restore_lastmod.py</loc>
+    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/untar-entry.sh</loc>
@@ -18234,11 +18254,11 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/location.html</loc>
-    <lastmod>2026-12-04T04:07:30+00:00</lastmod>
+    <lastmod>2026-12-04T06:49:21+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/Makefile</loc>
-    <lastmod>2026-12-01T08:00:53+00:00</lastmod>
+    <lastmod>2026-12-05T05:47:46+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/markdown.html</loc>
@@ -18258,7 +18278,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/next/guidelines.html</loc>
-    <lastmod>2026-12-04T04:08:25+00:00</lastmod>
+    <lastmod>2026-12-04T06:50:19+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/next/guidelines.md</loc>
@@ -18266,7 +18286,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/next/index.html</loc>
-    <lastmod>2026-12-04T04:08:24+00:00</lastmod>
+    <lastmod>2026-12-04T06:50:18+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/next/Makefile.example</loc>
@@ -18274,7 +18294,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/next/pw-change.html</loc>
-    <lastmod>2026-12-04T04:08:27+00:00</lastmod>
+    <lastmod>2026-12-04T06:50:21+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/next/pw-change.md</loc>
@@ -18286,7 +18306,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/next/register.html</loc>
-    <lastmod>2026-12-04T04:08:26+00:00</lastmod>
+    <lastmod>2026-12-04T06:50:20+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/next/register.md</loc>
@@ -18294,7 +18314,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/next/remarks.html</loc>
-    <lastmod>2026-12-04T04:08:26+00:00</lastmod>
+    <lastmod>2026-12-04T06:50:20+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/next/remarks.md</loc>
@@ -18302,7 +18322,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/next/rules.html</loc>
-    <lastmod>2026-12-04T04:08:25+00:00</lastmod>
+    <lastmod>2026-12-04T06:50:19+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/next/rules.md</loc>
@@ -18310,7 +18330,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/next/submit.html</loc>
-    <lastmod>2026-12-04T04:08:27+00:00</lastmod>
+    <lastmod>2026-12-04T06:50:21+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/next/submit.md</loc>
@@ -18378,7 +18398,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/status.html</loc>
-    <lastmod>2026-12-04T04:08:24+00:00</lastmod>
+    <lastmod>2026-12-04T06:50:17+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/status.json</loc>

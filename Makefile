@@ -280,13 +280,16 @@ clobber:
 # Finally: The rules in this section are NOT needed if you
 #	   simple want to examine, run / test winning IOCCC entries.
 
-.PHONY: help genpath genfilelist all_jfmt verify_entry_files gen_authors quick_authors \
-	gen_location quick_location gen_years find_missing_links verify_html list_bad_html \
-	untracked untracked_all repo_ready repo_ready_all test entry_index gen_top_html \
-	gen_next thanks gen_other_html quick_other_html quick_entry_index find_invalid_json \
-	gen_year_index quick_year_index quick_www www untar_entry_tarball untar_year_tarball \
-	form_entry_tarball form_year_tarball tar gen_status gen_sitemap find_invalid_json \
-	sitemap timestamp update csv2entry entry2csv about contact pw_change submit news
+.PHONY: help genpath genfilelist all_jfmt lastmod cleanup_locks check_locks \
+	quick_sig sig check_sig verify_entry_files gen_authors quick_authors \
+	gen_location quick_location gen_years find_missing_links verify_html \
+	list_bad_html untracked untracked_all repo_ready repo_ready_all test \
+	entry_index gen_top_html gen_next thanks gen_other_html \
+	quick_other_html quick_entry_index find_invalid_json gen_year_index \
+	quick_year_index quick_www www untar_entry_tarball untar_year_tarball \
+	form_entry_tarball form_year_tarball tar gen_status gen_sitemap \
+	find_invalid_json sitemap timestamp update csv2entry entry2csv about \
+	contact pw_change submit news
 
 # Suggest rules in this section
 #
@@ -297,98 +300,106 @@ clobber:
 help:
 	@echo '# Rules for those who wish to expore the winning IOCCC entries:'
 	@echo
-	@echo 'make clobber		;: remove all temporary, compiled and constructed files from all winning IOCCC entries'
-	@echo 'make all		;: compile all winning IOCCC entries'
+	@echo 'make clobber             ;: remove all temporary, compiled and constructed files from all winning IOCCC entries'
+	@echo 'make all                 ;: compile all winning IOCCC entries'
 	@echo
-	@echo 'make alt		;: compile all alternative executables for winning IOCCC entries'
-	@echo 'make everything		;: make all and make alt'
+	@echo 'make alt                 ;: compile all alternative executables for winning IOCCC entries'
+	@echo 'make everything          ;: make all and make alt'
 	@echo
-	@echo 'make diff_orig_prog	;: diff original source and current source'
-	@echo 'make diff_prog_orig	;: diff current source and original source'
-	@echo 'make diff_alt_prog	;: diff alternative source and current source'
-	@echo 'make diff_prog_alt	;: diff current source and alternative source'
-	@echo 'make diff_alt_orig	;: diff alternative source and original source'
-	@echo 'make diff_orig_alt	;: diff original source and alternative source'
+	@echo 'make diff_orig_prog      ;: diff original source and current source'
+	@echo 'make diff_prog_orig      ;: diff current source and original source'
+	@echo 'make diff_alt_prog       ;: diff alternative source and current source'
+	@echo 'make diff_prog_alt       ;: diff current source and alternative source'
+	@echo 'make diff_alt_orig       ;: diff alternative source and original source'
+	@echo 'make diff_orig_alt       ;: diff original source and alternative source'
 	@echo
 	@echo '# Rules for IOCCC judges who maintain the repo:'
 	@echo
-	@echo 'make entry2csv		;: convert all .entry.json files into 3 CSV files'
-	@echo 'make csv2entry		;: rebuild all all .entry.json files from 3 CSV spreadsheets'
-	@echo 'make untar_entry_tarball;: untar all entry tarballs'
-	@echo 'make untar_year_tarball	;: untar all year level tarballs'
-	@echo 'make all_jfmt		;: convert all entry and author JSON files into canonical form'
+	@echo 'make entry2csv           ;: convert all .entry.json files into 3 CSV files'
+	@echo 'make csv2entry           ;: rebuild all all .entry.json files from 3 CSV spreadsheets'
+	@echo 'make untar_entry_tarball ;: untar all entry tarballs'
+	@echo 'make untar_year_tarball  ;: untar all year level tarballs'
+	@echo 'make all_jfmt            ;: convert all entry and author JSON files into canonical form'
 	@echo
-	@echo 'make untracked		;: check repo for untracked files'
-	@echo 'make untracked_all	;: check repo for untracked files, ignoring .gitignore'
-	@echo 'make repo_ready		;: check if the repo is clean'
-	@echo 'make repo_ready_all	;: check if the repo is clean, ignoring .gitignore'
+	@echo 'make lastmod             ;: restore timestamps from a trusted sitemap'
+	@echo '                         ;: IMPORTANT: before make cleanup_locks, stop builds first!'
+	@echo 'make cleanup_locks       ;: remove HTML build markers, records use with CAUTION!'
+	@echo 'make quick_sig           ;: create missing HTML build records - use with CAUTION!'
+	@echo 'make sig                 ;: rebuild all HTML build records - use with CAUTION!'
+	@echo
+	@echo 'make untracked           ;: check repo for untracked files'
+	@echo 'make untracked_all       ;: check repo for untracked files, ignoring .gitignore'
+	@echo 'make repo_ready          ;: check if the repo is clean'
+	@echo 'make repo_ready_all      ;: check if the repo is clean, ignoring .gitignore'
 	@echo
 	@echo '# Rules for IOCCC judges who maintain the official IOCCC website:'
 	@echo
-	@echo 'make form_entry_tarball	;: form all entry compressed tarballs'
-	@echo 'make form_year_tarball	;: form all IOCCC year level compressed tarballs'
-	@echo 'make tar		;: build all tarballs'
+	@echo 'make form_entry_tarball  ;: form all entry compressed tarballs'
+	@echo 'make form_year_tarball   ;: form all IOCCC year level compressed tarballs'
+	@echo 'make tar                 ;: build all tarballs'
 	@echo
-	@echo 'make gen_status		;: generate status.json and status.html'
-	@echo 'make gen_sitemap	;: generate the XML sitemap'
-	@echo 'make timestamp		;: generate things with timestamps (status, sitemap etc.)'
+	@echo 'make gen_status          ;: generate status.json and status.html'
+	@echo 'make gen_sitemap         ;: generate the XML sitemap'
+	@echo 'make timestamp           ;: generate things with timestamps (status, sitemap etc.)'
 	@echo
-	@echo 'make update		;: update everything in a local copy of the website'
+	@echo 'make update              ;: update everything in a local copy of the website'
 	@echo
 	@echo '# Rules for anyone building a local copy of the IOCCC website:'
 	@echo
-	@echo 'make genpath		;: form top level .top and .allyear, YYYY level .year and winner .path files'
-	@echo 'make genfilelist	;: generate YYYY level .filelist'
-	@echo 'make verify_entry_files	;: check to be sure all files in all entries exist'
-	@echo 'make sort_gitignore	;: sort .gitignore files according to rules in bin/sgi.sh'
-	@echo 'make gen_authors	;: generate the top level authors.html page'
-	@echo 'make quick_authors	;: build authors.html if out of date with author JSON files'
-	@echo 'make gen_location	;: generate the top level location.html page'
-	@echo 'make quick_location	;: build location.html if out of date with author JSON files'
-	@echo 'make gen_years		;: generate the top level years.html page'
-	@echo 'make entry_index	;: force the build of ALL winner index.html files'
-	@echo 'make gen_other_html	;: build entry HTML files from markdown other than README.md'
-	@echo 'make quick_other_html	;: build entry non-index.html files that might be out of date'
-	@echo 'make gen_year_index	;: generate all year level html files using from markdown files'
-	@echo 'make quick_year_index	;: generate all year level html files when markdown is newer'
-	@echo 'make gen_top_html	;: generate a number of the top level HTML files from markdown'
-	@echo 'make gen_next		;: generate the HTML files in next/'
-	@echo 'make quick_entry_index	;: build winner index.html files that might be out of date'
+	@echo 'make genpath             ;: form top level .top and .allyear, YYYY level .year and winner .path files'
+	@echo 'make genfilelist         ;: generate YYYY level .filelist'
+	@echo 'make verify_entry_files  ;: check to be sure all files in all entries exist'
+	@echo 'make sort_gitignore      ;: sort .gitignore files according to rules in bin/sgi.sh'
+	@echo 'make gen_authors         ;: generate the top level authors.html page'
+	@echo 'make quick_authors       ;: build authors.html if out of date with author JSON files'
+	@echo 'make gen_location        ;: generate the top level location.html page'
+	@echo 'make quick_location      ;: build location.html if out of date with author JSON files'
+	@echo 'make gen_years           ;: generate the top level years.html page'
+	@echo 'make entry_index         ;: force the build of ALL winner index.html files'
+	@echo 'make gen_other_html      ;: build entry HTML files from markdown other than README.md'
+	@echo 'make quick_other_html    ;: build entry non-index.html files that might be out of date'
+	@echo 'make gen_year_index      ;: generate all year level html files using from markdown files'
+	@echo 'make quick_year_index    ;: generate all year level html files when markdown is newer'
+	@echo 'make gen_top_html        ;: generate a number of the top level HTML files from markdown'
+	@echo 'make gen_next            ;: generate the HTML files in next/'
+	@echo 'make quick_entry_index   ;: build winner index.html files that might be out of date'
 	@echo
 	@echo '# Rules for anyone building specific web pages, a subset of rules mentioned above:'
 	@echo
-	@echo 'make about		;: generate about.html'
-	@echo 'make bugs		;: generate bugs.html'
-	@echo 'make contact		;: generate contact.html'
-	@echo 'make contributing	;: generate CONTRIBUTING.html'
-	@echo 'make pull_request	;: generate PULL_REQUEST_TEMPLATE.html'
-	@echo 'make faq		;: generate faq.html'
-	@echo 'make guidelines		;: generate next/guidelines.hmtl'
-	@echo 'make markdown		;: generate markdown.html'
-	@echo 'make news		;: generate news.html'
-	@echo 'make pw_change		;: generate next/pw-change.html'
-	@echo 'make remarks		;: generate next/remarks.html'
-	@echo 'make rules		;: generate next/rules.hmtl'
-	@echo 'make security		;: generate SECURITY.html'
-	@echo 'make social		;: generate social.html'
-	@echo 'make submit		;: generate next/submit.html'
-	@echo 'make thanks		;: generate thanks-for-help.html'
+	@echo 'make about               ;: generate about.html'
+	@echo 'make bugs                ;: generate bugs.html'
+	@echo 'make contact             ;: generate contact.html'
+	@echo 'make contributing        ;: generate CONTRIBUTING.html'
+	@echo 'make pull_request        ;: generate PULL_REQUEST_TEMPLATE.html'
+	@echo 'make faq                 ;: generate faq.html'
+	@echo 'make guidelines          ;: generate next/guidelines.hmtl'
+	@echo 'make markdown            ;: generate markdown.html'
+	@echo 'make news                ;: generate news.html'
+	@echo 'make pw_change           ;: generate next/pw-change.html'
+	@echo 'make remarks             ;: generate next/remarks.html'
+	@echo 'make rules               ;: generate next/rules.hmtl'
+	@echo 'make security            ;: generate SECURITY.html'
+	@echo 'make social              ;: generate social.html'
+	@echo 'make submit              ;: generate next/submit.html'
+	@echo 'make thanks              ;: generate thanks-for-help.html'
 	@echo
 	@echo '# harmless tests for anyone'
 	@echo
-	@echo 'make tab_check		;: check tracked markdown files for ASCII tabs'
-	@echo 'make find_missing_links	;: check links in tracked markdown files'
-	@echo 'make find_invalid_json	;; find invalid tracked JSON files'
-	@echo 'make verify_display_as	;; find invalid display_as / display_via_github combos'
-	@echo 'make list_bad_html	;: list HTML files with errors or warnings'
-	@echo 'make verify_html	;: validate HTML files using vnu, show HTML errors and warnings'
+	@echo 'make tab_check           ;: check tracked markdown files for ASCII tabs'
+	@echo 'make find_missing_links  ;: check links in tracked markdown files'
+	@echo 'make find_invalid_json   ;; find invalid tracked JSON files'
+	@echo 'make verify_display_as   ;; find invalid display_as / display_via_github combos'
+	@echo 'make check_locks         ;: report HTML build markers without removing them'
+	@echo 'make list_bad_html       ;: list HTML files with errors or warnings'
+	@echo 'make verify_html         ;: validate HTML files using vnu, show HTML errors and warnings'
+	@echo 'make check_sig           ;: check HTML build records for missing or stale signatures'
 	@echo
-	@echo 'make test		;: run the fill collection of mostly harmless tests'
+	@echo 'make test                ;: run the fill collection of mostly harmless tests'
 	@echo
 	@echo '# Compound make rules for anyoone building a local copy of the IOCCC website:'
 	@echo
-	@echo 'make quick_www		;: generate html files more quickly, checking timestamps'
-	@echo 'make www		;: build html pages for website'
+	@echo 'make quick_www           ;: generate html files more quickly, checking timestamps'
+	@echo 'make www                 ;: build html pages for website'
 
 
 ######################################################
@@ -473,6 +484,31 @@ genfilelist:
 all_jfmt: ${ALL_RUN} ${ALL_JFMT}
 	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
 	${ALL_JFMT} -v 1
+	@echo '=-=-=-=-= IOCCC complete ${MAKE} $@ =-=-=-=-='
+
+# Restore only unmodified tracked files from a sitemap known to match the
+# checkout. Missing files and skipped unsafe paths are reported as errors.
+lastmod:
+	python3 bin/restore-lastmod.py
+
+# Inspect markers; clear them only after all builds and signers stop.
+check_locks:
+	@python3 bin/html-locks.py check
+
+cleanup_locks:
+	@python3 bin/html-locks.py cleanup
+
+# These targets trust existing HTML. They never generate or modify HTML.
+quick_sig:
+	bash bin/html-signatures.sh missing
+
+sig:
+	bash bin/html-signatures.sh all
+
+# Check records and prerequisites without changing the cache or HTML files.
+check_sig:
+	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
+	@bash bin/html-signatures.sh check
 	@echo '=-=-=-=-= IOCCC complete ${MAKE} $@ =-=-=-=-='
 
 # check to be sure all files in all entries exist
@@ -716,6 +752,7 @@ entry2csv:
 #
 test:
 	@echo '=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-='
+	@${MAKE} check_locks
 	@${MAKE} repo_ready
 	@${MAKE} tab_check
 	@echo '=-=-=-=-= IOCCC begin make genpath =-=-=-=-='
@@ -923,6 +960,7 @@ endif
 #
 www:
 	@echo '=-=-=-=-=-= IOCCC begin ${MAKE} $@ =-=-=-=-=-='
+	@${MAKE} check_locks
 ifneq (${SKIP_CLOBBER},1)
 	@echo '=-=-=-=-= IOCCC begin make clobber =-=-=-=-='
 	@echo '... hiding verbose output on stdout ...'

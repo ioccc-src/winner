@@ -5,7 +5,7 @@
 # We will convert a entry's README.md markdown file into an entry's index.html file
 # using the bin/md2html.sh tool.
 #
-# Copyright (c) 2023,2024 by Landon Curt Noll.  All Rights Reserved.
+# Copyright (c) 2023-2024,2026 by Landon Curt Noll.  All Rights Reserved.
 #
 # Permission to use, copy, modify, and distribute this software and
 # its documentation for any purpose and without fee is hereby granted,
@@ -107,7 +107,7 @@ export LC_ALL="C"
 
 # set variables referenced in the usage message
 #
-export VERSION="2.1.0 2026-11-26"
+export VERSION="2.1.3 2026-12-04"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -562,9 +562,18 @@ fi
 # run the md2html.sh tool, unless -n
 #
 if [[ -z $NOOP ]]; then
-    # shellcheck source=bin/quick-deps.sh
+    # shellcheck source=bin/quick-deps.sh disable=SC1091
     . bin/quick-deps.sh || { echo "$0: ERROR: cannot load bin/quick-deps.sh" 1>&2; exit 1; }
-    quick_html_invalidate "$INDEX_PATH" || exit 1
+    trap 'quick_html_abort' EXIT
+    LOCATION_TOOL=$(type -P location)
+    [[ -n $LOCATION_TOOL ]] || LOCATION_TOOL="bin/location"
+    # Conservatively include every author record when retaining a full-build
+    # signature; the quick generator narrows this to the entry's authors.
+    quick_html_invalidate "$INDEX_PATH" "$README_PATH" "$ENTRY_JSON" "$README_PATH" "$DOT_PATH" "$DOT_YEAR" \
+	author/*.json "$LOCATION_TOOL" "$0" bin/quick-readme2index.sh \
+	bin/subst.entry-index.sh bin/subst.entry-navbar.awk \
+	bin/output-index-author.sh bin/output-index-inventory.sh bin/manifest.entry.json.awk \
+	bin/jval-wrapper.sh || exit 1
     if [[ $V_FLAG -ge 3 ]]; then
 	echo "$0: debug[3]: about to run: $MD2HTML_SH ${TOOL_OPTION[*]} -m $README_PATH --" \
 	     "$README_PATH $INDEX_PATH" 1>&2
@@ -578,7 +587,6 @@ if [[ -z $NOOP ]]; then
 	EXIT_CODE="1"  # exit 1
 	echo "$0: Warning: EXIT_CODE set to: $EXIT_CODE" 1>&2
     else
-	touch "$INDEX_PATH" || exit 1
 	quick_html_record "$INDEX_PATH" "$README_PATH" || exit 1
     fi
     if [[ $V_FLAG -ge 3 ]]; then
