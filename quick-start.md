@@ -106,6 +106,10 @@ of the registration email will result in account deletion, necessitating
 re-registration.
 </p>
 
+<p class="leftbar">
+**IMPORTANT NOTE**: After you change your initial password, logout, and then login to verify the new password!
+</p>
+
 Please visit the "**[change your submit server initial password](next/pw-change.html)**" page for detailed instructions.
 
 
