@@ -54,9 +54,11 @@ indicates a **change** from the previous IOCCC.
 Reminder: be SURE to read the [IOCCC guidelines](guidelines.html).
 
 
+<div id="dates">
 <div id="rule0-dates">
 <div id="rule0">
 ## Rule 0 - Dates
+</div>
 </div>
 </div>
 
