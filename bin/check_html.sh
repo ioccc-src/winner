@@ -106,7 +106,7 @@ export LC_ALL="C"
 
 # set variables referenced in the usage message
 #
-export VERSION="1.3.1 2026-11-30"
+export VERSION="1.3.2 2026-12-07"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -295,7 +295,7 @@ VNU_TOOL="$VNU_TOOL_DIR/$(basename -- "$VNU_TOOL")"
 
 # set the minimum vnu version
 #
-# We tested vnu version 26.11.26 on 2026-11-26, which worked well.
+# We tested vnu version 26.11.28 on 2026-12-07, which worked well.
 # Therefore 26.11.26 is the minimum version of vnu that is allowed.
 #
 # IMPORTANT: Coordinate the vnu version in .github/workflows/test.yml with
@@ -304,9 +304,9 @@ VNU_TOOL="$VNU_TOOL_DIR/$(basename -- "$VNU_TOOL")"
 # When changing vnu version in .github/workflows/test.yml, use the following
 # bash command to etermine the SHA256 hash in the echo echo pipe into sha256sum --check:
 #
-#   export VNU_MIN_VERSION=26.11.26 ; curl -fsSL "https://registry.npmjs.org/vnu-jar/-/vnu-jar-${VNU_MIN_VERSION}.tgz" | tar -xOzf - package/build/dist/vnu.jar | shasum -a 256
+#   export VNU_MIN_VERSION=26.11.28 ; curl -fsSL "https://registry.npmjs.org/vnu-jar/-/vnu-jar-${VNU_MIN_VERSION}.tgz" | tar -xOzf - package/build/dist/vnu.jar | shasum -a 256
 #
-export VNU_MIN_VERSION="26.11.26"
+export VNU_MIN_VERSION="26.11.28"
 if ! VNU_TOOL_VERSION=$("$VNU_TOOL" --version); then
     echo "$0: ERROR: unable to obtain vnu version from: $VNU_TOOL" 1>&2
     exit 5

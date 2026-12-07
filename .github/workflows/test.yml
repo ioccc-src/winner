@@ -39,12 +39,12 @@ jobs:
       # When changing vnu version in .github/workflows/test.yml, use the following
       # bash command to etermine the SHA256 hash in the echo echo pipe into sha256sum --check:
       #
-      #   export VNU_MIN_VERSION=26.11.26 ; curl -fsSL "https://registry.npmjs.org/vnu-jar/-/vnu-jar-${VNU_MIN_VERSION}.tgz" | tar -xOzf - package/build/dist/vnu.jar | shasum -a 256
+      #   export VNU_MIN_VERSION=26.11.28 ; curl -fsSL "https://registry.npmjs.org/vnu-jar/-/vnu-jar-${VNU_MIN_VERSION}.tgz" | tar -xOzf - package/build/dist/vnu.jar | shasum -a 256
       #
     - name: Install Nu HTML Checker
       run: |
         npm install --prefix "$RUNNER_TEMP/vnu" --no-save --ignore-scripts --no-audit --no-fund vnu-jar@26.11.26
-        echo "e895f6d428d34e955562b06d86291b3fed2ecc25f1737b213f7a5a9ad08cae74  $RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar" | sha256sum --check
+        echo "0e185f9a3796997c88192a0cce2bb37a691a9a2b9730fd72f966652e53994b4f" | sha256sum --check
         mkdir -p "$RUNNER_TEMP/bin"
         cat > "$RUNNER_TEMP/bin/vnu" <<'EOF'
         #!/usr/bin/env bash
