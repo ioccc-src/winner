@@ -19,13 +19,20 @@ jobs:
         java-version: '17'
     - name: Install Pandoc
       #
-      # IMPORTANT: Coordinate the pandoc version in .github/workflows/test.yml with
-      #            $PANDOC_MIN_VERSION in bin/pandoc-wrapper.sh
+      # IMPORTANT: Coordinate the minimum tested pandoc version with these files:
       #
-      # When changing pandoc version in .github/workflows/test.yml, use the following
-      # bash command to determine the SHA256 hash in the echo pipe into sha256sum --check:
+      #      bin/pandoc-wrapper.sh
+      #     .github/workflows/test.yml
+      #
+      # For this specific file, use minimum tested pandoc version that is common in the above mentioned 2 files.
+      #
+      # For this specific file, run this command where the exported $PANDOC_MIN_VERSION is the minimum tested pandoc version:
       #
       #      export PANDOC_MIN_VERSION=3.14 ; curl -fsSL "https://github.com/jgm/pandoc/releases/download/${PANDOC_MIN_VERSION}/pandoc-${VERSION}-1-amd64.deb" | shasum -a 256
+      #
+      # and set the curl URL below to the ".amd64.deb" path of the minimum tested pandoc version as found under:
+      #
+      #     https://github.com/jgm/pandoc/releases
       #
       run: |
         curl -fsSL --retry 3 https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-1-amd64.deb -o "$RUNNER_TEMP/pandoc.deb"
@@ -33,13 +40,20 @@ jobs:
         sudo dpkg -i "$RUNNER_TEMP/pandoc.deb"
         pandoc --version
       #
-      # IMPORTANT: Coordinate the vnu version in .github/workflows/test.yml with
-      #            $VNU_MIN_VERSION in bin/check_html.sh
+      # IMPORTANT: Coordinate the minimum tested vnu version with these files:
       #
-      # When changing vnu version in .github/workflows/test.yml, use the following
-      # bash command to etermine the SHA256 hash in the echo echo pipe into sha256sum --check:
+      #      bin/check_html.sh
+      #      bin/test_check_html.py
+      #     .github/workflows/test.yml
+      #
+      # For this specific file, use minimum tested vnu version that is common in the above mentioned 3 files.
+      #
+      # Run this command where the exported $VNU_MIN_VERSION is the minimum tested vnu version:
       #
       #   export VNU_MIN_VERSION=26.11.28 ; curl -fsSL "https://registry.npmjs.org/vnu-jar/-/vnu-jar-${VNU_MIN_VERSION}.tgz" | tar -xOzf - package/build/dist/vnu.jar | shasum -a 256
+      #
+      # and set the "vnu-jar@.." string to the minimum vnu version,
+      # and then set the echo that is piped into sha256sum --check with the output of the above command.
       #
     - name: Install Nu HTML Checker
       run: |

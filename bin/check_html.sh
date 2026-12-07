@@ -293,18 +293,15 @@ VNU_TOOL_DIR=$(cd -- "$(dirname -- "$VNU_TOOL")" && pwd -P) || {
 VNU_TOOL="$VNU_TOOL_DIR/$(basename -- "$VNU_TOOL")"
 
 
-# set the minimum vnu version
+# IMPORTANT: Coordinate the minimum tested vnu version with these files:
 #
-# We tested vnu version 26.11.28 on 2026-12-07, which worked well.
-# Therefore 26.11.26 is the minimum version of vnu that is allowed.
+#      bin/check_html.sh
+#      bin/test_check_html.py
+#     .github/workflows/test.yml
 #
-# IMPORTANT: Coordinate the vnu version in .github/workflows/test.yml with
-#            $VNU_MIN_VERSION in bin/check_html.sh
+# For this specific file, use minimum tested vnu version that is common in the above mentioned 3 files.
 #
-# When changing vnu version in .github/workflows/test.yml, use the following
-# bash command to etermine the SHA256 hash in the echo echo pipe into sha256sum --check:
-#
-#   export VNU_MIN_VERSION=26.11.28 ; curl -fsSL "https://registry.npmjs.org/vnu-jar/-/vnu-jar-${VNU_MIN_VERSION}.tgz" | tar -xOzf - package/build/dist/vnu.jar | shasum -a 256
+# Set VNU_MIN_VERSION below to the minimum tested vnu version.
 #
 export VNU_MIN_VERSION="26.11.28"
 if ! VNU_TOOL_VERSION=$("$VNU_TOOL" --version); then

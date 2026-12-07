@@ -122,7 +122,7 @@ export LC_ALL="C"
 
 # set variables referenced in the usage message
 #
-export VERSION="2.0.1 2026-11-26"
+export VERSION="2.0.2 2026-12-07"
 NAME=$(basename "$0")
 export NAME
 export V_FLAG=0
@@ -302,7 +302,7 @@ PANDOC_TOOL_VERSION=$("$PANDOC_TOOL" --version | head -1 | awk '{print $2;}')
 export PANDOC_TOOL_VERSION
 
 
-# set the minimum pandoc version
+# A brief history of the minimum tested pandoc version
 #
 # We have found that very old versions of pandoc, such as version 2.14.0.3,
 # produce rather different output due to rather different default settings,
@@ -319,17 +319,16 @@ export PANDOC_TOOL_VERSION
 # pandoc version 3.14 includes several bug fixes, including a regression in escaping
 # of data URIs that affected --embed-resources and a Markdown reader regression
 # that prevented "alerts" from working properly.
+
+
+# IMPORTANT: Coordinate the minimum tested pandoc version with these files:
 #
-# We tested pandoc version 3.14 on 2026-11-26, which worked well.
-# Therefore 3.14 is the minimum version of pandoc that is allowed.
+#      bin/pandoc-wrapper.sh
+#      .github/workflows/test.yml
 #
-# IMPORTANT: Coordinate the pandoc version in .github/workflows/test.yml with
-#            $PANDOC_MIN_VERSION in bin/pandoc-wrapper.sh
+# For this specific file, use minimum tested pandoc version that is common in the above mentioned 2 files.
 #
-# When changing pandoc version in .github/workflows/test.yml, use the following
-# bash command to determine the SHA256 hash in the echo pipe into sha256sum --check:
-#
-#      export PANDOC_MIN_VERSION=3.14 ; curl -fsSL "https://github.com/jgm/pandoc/releases/download/${PANDOC_MIN_VERSION}/pandoc-${VERSION}-1-amd64.deb" | shasum -a 256
+# Set PANDOC_MIN_VERSION below to the minimum tested pandoc version.
 #
 export PANDOC_MIN_VERSION="3.14"
 

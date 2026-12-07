@@ -41,7 +41,17 @@ import tempfile
 import unittest
 
 
-VERSION = "1.0.4 2026-12-04"
+VERSION = "1.0.5 2026-12-07"
+#
+# IMPORTANT: Coordinate the minimum tested vnu version with these files:
+#
+#        bin/check_html.sh
+#        bin/test_check_html.py
+#        .github/workflows/test.yml
+#
+# Set VNU_MIN_VERSION below to the minimum tested vnu version.
+#
+VNU_MIN_VERSION = "26.11.28"
 SCRIPT = Path(__file__).with_name("check_html.sh").resolve()
 HELPER = Path(__file__).with_name("check_html.py").resolve()
 REPO = SCRIPT.parent.parent
