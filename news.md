@@ -55,6 +55,27 @@
 </blockquote>
 
 
+<div id="20261207">
+## 2026-12-07
+</div>
+
+The next International Obfuscated C Code Contest, **IOCCC30**, will be **open** for
+submissions from **2026-12-08 02:00:02.102832 UTC** to **2027-04-02 06:00:04.240010 UTC**.
+
+For information on how to enter **IOCCC30**, see: [quick-start.html#enter](quick-start.html#enter)
+
+In order to [submit to the IOCCC30](next/submit.html) you must be
+[registered for the IOCCC30](next/register.html). **DO NOT** wait until the last minute
+to register, as the process can, in some cases, take a bit of time to complete!
+
+**IMPORTANT NOTE**: The [mkiocccentry
+toolkit](https://github.com/ioccc-src/mkiocccentry) has been updated
+for **IOCCC30**.  The **old IOCCC29** mkiocccentry toolkit will
+**NOT** work for **IOCCC30**.  If you have downloaded and/or installed
+the mkiocccentry toolkit previously, you **MUST** update the toolkit in
+order for your submission to be accepted as valid.
+
+
 <div id="20261201">
 ## 2026-12-01
 </div>
