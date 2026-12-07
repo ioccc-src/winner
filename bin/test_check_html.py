@@ -77,7 +77,7 @@ class CheckHtmlTest(unittest.TestCase):
         validator.write_text(
             "#!/usr/bin/env bash\n"
             'if [[ $1 == --version ]]; then\n'
-            '    printf "%s\\n" "${TEST_VERSION:-26.11.26 (test)}"\n'
+            '    printf "%s\\n" "${TEST_VERSION:-26.11.28 (test)}"\n'
             '    exit "${TEST_VERSION_STATUS:-0}"\n'
             "fi\n"
             'printf "%s\\n" "$@" > "$TEST_RECORD"\n'
@@ -127,7 +127,7 @@ class CheckHtmlTest(unittest.TestCase):
         for env in (
             {"TEST_VERSION_STATUS": "1"},
             {"TEST_VERSION": "not-a-version"},
-            {"TEST_VERSION": "26.11.20"},
+            {"TEST_VERSION": "26.11.28"},
         ):
             with self.subTest(env=env):
                 result = self.run_script("-d", "site", "index.html", **env)

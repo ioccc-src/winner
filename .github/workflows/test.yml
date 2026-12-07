@@ -57,7 +57,7 @@ jobs:
       #
     - name: Install Nu HTML Checker
       run: |
-        npm install --prefix "$RUNNER_TEMP/vnu" --no-save --ignore-scripts --no-audit --no-fund vnu-jar@26.11.26
+        npm install --prefix "$RUNNER_TEMP/vnu" --no-save --ignore-scripts --no-audit --no-fund vnu-jar@26.11.28
         echo "0e185f9a3796997c88192a0cce2bb37a691a9a2b9730fd72f966652e53994b4f" | sha256sum --check
         mkdir -p "$RUNNER_TEMP/bin"
         cat > "$RUNNER_TEMP/bin/vnu" <<'EOF'
