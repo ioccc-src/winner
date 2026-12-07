@@ -41,13 +41,15 @@ import tempfile
 import unittest
 
 
-VERSION = "1.0.5 2026-12-07"
+VERSION = "1.0.6 2026-12-07"
 #
 # IMPORTANT: Coordinate the minimum tested vnu version with these files:
 #
-#        bin/check_html.sh
-#        bin/test_check_html.py
-#        .github/workflows/test.yml
+#      bin/check_html.sh
+#      bin/test_check_html.py
+#     .github/workflows/test.yml
+#
+# For this specific file, use minimum tested vnu version that is common in the above mentioned 3 files.
 #
 # Set VNU_MIN_VERSION below to the minimum tested vnu version.
 #
@@ -56,6 +58,18 @@ SCRIPT = Path(__file__).with_name("check_html.sh").resolve()
 HELPER = Path(__file__).with_name("check_html.py").resolve()
 REPO = SCRIPT.parent.parent
 BASH = shutil.which("bash")
+
+
+def _older_version(version_str: str) -> str:
+    """Derive a version string strictly less than version_str for negative testing."""
+    parts = version_str.split(".")
+    if parts:
+        last = int(parts[-1])
+        parts[-1] = str(last - 1 if last > 0 else 0)
+    return ".".join(parts)
+
+
+VNU_BELOW_MIN_VERSION = _older_version(VNU_MIN_VERSION)
 
 
 class CheckHtmlTest(unittest.TestCase):
@@ -77,7 +91,7 @@ class CheckHtmlTest(unittest.TestCase):
         validator.write_text(
             "#!/usr/bin/env bash\n"
             'if [[ $1 == --version ]]; then\n'
-            '    printf "%s\\n" "${TEST_VERSION:-26.11.28 (test)}"\n'
+            f'    printf "%s\\n" "${{TEST_VERSION:-{VNU_MIN_VERSION} (test)}}"\n'
             '    exit "${TEST_VERSION_STATUS:-0}"\n'
             "fi\n"
             'printf "%s\\n" "$@" > "$TEST_RECORD"\n'
@@ -127,7 +141,7 @@ class CheckHtmlTest(unittest.TestCase):
         for env in (
             {"TEST_VERSION_STATUS": "1"},
             {"TEST_VERSION": "not-a-version"},
-            {"TEST_VERSION": "26.11.28"},
+            {"TEST_VERSION": VNU_BELOW_MIN_VERSION},
         ):
             with self.subTest(env=env):
                 result = self.run_script("-d", "site", "index.html", **env)
@@ -352,6 +366,7 @@ class CheckHtmlTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("without a validation diagnostic", result.stderr)
         self.assertEqual(result.stdout, "")
+
 
     def test_stdin_cannot_be_requested_twice(self):
         """Reject duplicate stdin inputs before running the validator."""

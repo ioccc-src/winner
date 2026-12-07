@@ -11,6 +11,32 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    #
+    # IMPORTANT: Coordinate the minimum tested pandoc and vnu versions with these files:
+    #
+    #   Pandoc:
+    #      bin/pandoc-wrapper.sh
+    #     .github/workflows/test.yml
+    #
+    #   vnu:
+    #      bin/check_html.sh
+    #      bin/test_check_html.py
+    #     .github/workflows/test.yml
+    #
+    # To determine the SHA256 checksums when updating versions:
+    #
+    #   Pandoc:
+    #      export PANDOC_MIN_VERSION=3.14 ; curl -fsSL "https://github.com/jgm/pandoc/releases/download/${PANDOC_MIN_VERSION}/pandoc-${PANDOC_MIN_VERSION}-1-amd64.deb" | shasum -a 256
+    #
+    #   vnu:
+    #      export VNU_MIN_VERSION=26.11.28 ; curl -fsSL "https://registry.npmjs.org/vnu-jar/-/vnu-jar-${VNU_MIN_VERSION}.tgz" | tar -xOzf - package/build/dist/vnu.jar | shasum -a 256
+    #
+    env:
+      PANDOC_MIN_VERSION: "3.14"
+      PANDOC_SHA256: "dedb81f20345b76d7168ba551d90abceb707977fece789a79874094fe3833915"
+      VNU_MIN_VERSION: "26.11.28"
+      VNU_JAR_SHA256: "0e185f9a3796997c88192a0cce2bb37a691a9a2b9730fd72f966652e53994b4f"
+
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-java@v4
@@ -18,47 +44,15 @@ jobs:
         distribution: temurin
         java-version: '17'
     - name: Install Pandoc
-      #
-      # IMPORTANT: Coordinate the minimum tested pandoc version with these files:
-      #
-      #      bin/pandoc-wrapper.sh
-      #     .github/workflows/test.yml
-      #
-      # For this specific file, use minimum tested pandoc version that is common in the above mentioned 2 files.
-      #
-      # For this specific file, run this command where the exported $PANDOC_MIN_VERSION is the minimum tested pandoc version:
-      #
-      #      export PANDOC_MIN_VERSION=3.14 ; curl -fsSL "https://github.com/jgm/pandoc/releases/download/${PANDOC_MIN_VERSION}/pandoc-${VERSION}-1-amd64.deb" | shasum -a 256
-      #
-      # and set the curl URL below to the ".amd64.deb" path of the minimum tested pandoc version as found under:
-      #
-      #     https://github.com/jgm/pandoc/releases
-      #
       run: |
-        curl -fsSL --retry 3 https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-1-amd64.deb -o "$RUNNER_TEMP/pandoc.deb"
-        echo "dedb81f20345b76d7168ba551d90abceb707977fece789a79874094fe3833915  $RUNNER_TEMP/pandoc.deb" | sha256sum --check
+        curl -fsSL --retry 3 "https://github.com/jgm/pandoc/releases/download/${PANDOC_MIN_VERSION}/pandoc-${PANDOC_MIN_VERSION}-1-amd64.deb" -o "$RUNNER_TEMP/pandoc.deb"
+        echo "${PANDOC_SHA256}  $RUNNER_TEMP/pandoc.deb" | sha256sum --check
         sudo dpkg -i "$RUNNER_TEMP/pandoc.deb"
         pandoc --version
-      #
-      # IMPORTANT: Coordinate the minimum tested vnu version with these files:
-      #
-      #      bin/check_html.sh
-      #      bin/test_check_html.py
-      #     .github/workflows/test.yml
-      #
-      # For this specific file, use minimum tested vnu version that is common in the above mentioned 3 files.
-      #
-      # Run this command where the exported $VNU_MIN_VERSION is the minimum tested vnu version:
-      #
-      #   export VNU_MIN_VERSION=26.11.28 ; curl -fsSL "https://registry.npmjs.org/vnu-jar/-/vnu-jar-${VNU_MIN_VERSION}.tgz" | tar -xOzf - package/build/dist/vnu.jar | shasum -a 256
-      #
-      # and set the "vnu-jar@.." string to the minimum vnu version,
-      # and then set the echo that is piped into sha256sum --check with the output of the above command.
-      #
     - name: Install Nu HTML Checker
       run: |
-        npm install --prefix "$RUNNER_TEMP/vnu" --no-save --ignore-scripts --no-audit --no-fund vnu-jar@26.11.28
-        echo "0e185f9a3796997c88192a0cce2bb37a691a9a2b9730fd72f966652e53994b4f" | sha256sum --check
+        npm install --prefix "$RUNNER_TEMP/vnu" --no-save --ignore-scripts --no-audit --no-fund "vnu-jar@${VNU_MIN_VERSION}"
+        echo "${VNU_JAR_SHA256}  $RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar" | sha256sum --check
         mkdir -p "$RUNNER_TEMP/bin"
         cat > "$RUNNER_TEMP/bin/vnu" <<'EOF'
         #!/usr/bin/env bash

@@ -83,7 +83,7 @@ if [[ -z ${BASH_VERSINFO[0]} ||
     echo "$0: ERROR: bash version needs to be >= 5.1.8: $BASH_VERSION" 1>&2
     echo "$0: Warning: bash version >= 4.2 might work but 5.1.8 was the minimum we tested" 1>&2
     echo "$0: Notice: For macOS users: install Homebrew (see https://brew.sh), then run" \
-	 ""brew install bash" and then modify your \$PATH so that \"#!/usr/bin/env bash\"" \
+	 "\"brew install bash\" and then modify your \$PATH so that \"#!/usr/bin/env bash\"" \
 	 "finds the Homebrew installed (usually /opt/homebrew/bin/bash) version of bash" 1>&2
     exit 4
 fi
@@ -324,7 +324,7 @@ export PANDOC_TOOL_VERSION
 # IMPORTANT: Coordinate the minimum tested pandoc version with these files:
 #
 #      bin/pandoc-wrapper.sh
-#      .github/workflows/test.yml
+#     .github/workflows/test.yml
 #
 # For this specific file, use minimum tested pandoc version that is common in the above mentioned 2 files.
 #
