@@ -1,7 +1,7 @@
 {
     "no_comment" : "mandatory comment: because comments were removed from the original JSON spec",
     "IOCCC_status_version" : "1.0 2024-03-09",
-    "contest_status" : "pending",
-    "news_update" : "2026-12-07T05:06:13+00:00",
-    "status_update" : "2026-11-07T21:22:22+00:00"
+    "contest_status" : "open",
+    "news_update" : "2026-12-08T01:49:21+00:00",
+    "status_update" : "2026-12-07T21:43:01+00:00"
 }

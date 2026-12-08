@@ -688,8 +688,15 @@ untracked:
 	@output=$$(${GIT} ls-files --others --exclude-standard) && \
 	if [ -n "$$output" ]; then \
 	    printf '%s\n' "$$output"; \
+	fi
+ifneq (${BYPASSS_UNTRACKED_ERROR},1)
+	@output=$$(${GIT} ls-files --others --exclude-standard) && \
+	if [ -n "$$output" ]; then \
+	    printf '\n'; \
+	    printf 'To avoid a non-zero exit, use: BYPASSS_UNTRACKED_ERROR=1\n'; \
 	    exit 1; \
 	fi
+endif
 	@echo '=-=-=-=-=-= no repo untracked files were found  =-=-=-=-=-='
 	@echo '=-=-=-=-= IOCCC complete ${MAKE} $@ =-=-=-=-='
 
@@ -701,7 +708,15 @@ untracked_all:
 	@output=$$(${GIT} ls-files --others) && \
 	if [ -n "$$output" ]; then \
 	    printf '%s\n' "$$output"; \
+	fi
+ifneq (${BYPASSS_UNTRACKED_ERROR},1)
+	@output=$$(${GIT} status --porcelain --untracked-files=all) && \
+	if [ -n "$$output" ]; then \
+	    printf '\n'; \
+	    printf 'To avoid a non-zero exit, use: BYPASSS_UNTRACKED_ERROR=1\n'; \
 	    exit 1; \
+	fi
+endif
 	fi
 	@echo '=-=-=-=-=-= no repo untracked files, ignoring .gitignore, were found  =-=-=-=-=-='
 	@echo '=-=-=-=-= IOCCC complete ${MAKE} $@ =-=-=-=-='
@@ -714,8 +729,15 @@ repo_ready:
 	@output=$$(${GIT} status --porcelain --untracked-files=all) && \
 	if [ -n "$$output" ]; then \
 	    printf '%s\n' "$$output"; \
+	fi
+ifneq (${BYPASSS_REPO_READY_ERROR},1)
+	@output=$$(${GIT} status --porcelain --untracked-files=all) && \
+	if [ -n "$$output" ]; then \
+	    printf '\n'; \
+	    printf 'To avoid a non-zero exit, use: BYPASSS_REPO_READY_ERROR=1\n'; \
 	    exit 1; \
 	fi
+endif
 	@echo '=-=-=-=-=-= no that cause make repo unclean were found  =-=-=-=-=-='
 	@echo '=-=-=-=-= IOCCC complete ${MAKE} $@ =-=-=-=-='
 
@@ -727,8 +749,15 @@ repo_ready_all:
 	@output=$$(${GIT} status --porcelain --ignored --untracked-files=all) && \
 	if [ -n "$$output" ]; then \
 	    printf '%s\n' "$$output"; \
+	fi
+ifneq (${BYPASSS_REPO_READY_ERROR},1)
+	@output=$$(${GIT} status --porcelain --ignored --untracked-files=all) && \
+	if [ -n "$$output" ]; then \
+	    printf '\n'; \
+	    printf 'To avoid a non-zero exit, use: BYPASSS_REPO_READY_ERROR=1\n'; \
 	    exit 1; \
 	fi
+endif
 	@echo '=-=-=-=-=-= no files that make repo unclean, ignoring .gitignore, were found  =-=-=-=-=-='
 	@echo '=-=-=-=-= IOCCC complete ${MAKE} $@ =-=-=-=-='
 

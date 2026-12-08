@@ -17910,7 +17910,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/check_html.sh</loc>
-    <lastmod>2026-12-01T08:00:53+00:00</lastmod>
+    <lastmod>2026-12-07T23:33:29+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/check_local_links.py</loc>
@@ -18078,7 +18078,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/pandoc-wrapper.sh</loc>
-    <lastmod>2026-11-28T06:01:53+00:00</lastmod>
+    <lastmod>2026-12-07T23:34:01+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/quick-deps.sh</loc>
@@ -18150,7 +18150,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/test_check_html.py</loc>
-    <lastmod>2026-12-05T05:15:23+00:00</lastmod>
+    <lastmod>2026-12-07T23:34:39+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/bin/test_missing_links.py</loc>
@@ -18258,7 +18258,7 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/Makefile</loc>
-    <lastmod>2026-12-05T05:47:46+00:00</lastmod>
+    <lastmod>2026-12-08T00:15:46+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/markdown.html</loc>
@@ -18270,11 +18270,11 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/news.html</loc>
-    <lastmod>2026-12-07T05:11:06+00:00</lastmod>
+    <lastmod>2026-12-08T01:49:34+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/news.md</loc>
-    <lastmod>2026-12-07T05:06:13+00:00</lastmod>
+    <lastmod>2026-12-08T01:49:21+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/next/guidelines.html</loc>
@@ -18322,11 +18322,11 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/next/rules.html</loc>
-    <lastmod>2026-12-07T05:16:13+00:00</lastmod>
+    <lastmod>2026-12-07T23:45:16+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/next/rules.md</loc>
-    <lastmod>2026-12-07T05:16:09+00:00</lastmod>
+    <lastmod>2026-12-07T23:45:16+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/next/submit.html</loc>
@@ -18398,11 +18398,11 @@
 </url>
 <url>
     <loc>https://www.ioccc.org/status.html</loc>
-    <lastmod>2026-12-07T05:16:09+00:00</lastmod>
+    <lastmod>2026-12-08T01:49:27+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/status.json</loc>
-    <lastmod>2026-12-07T05:16:08+00:00</lastmod>
+    <lastmod>2026-12-08T01:49:26+00:00</lastmod>
 </url>
 <url>
     <loc>https://www.ioccc.org/status.md</loc>

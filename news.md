@@ -55,6 +55,52 @@
 </blockquote>
 
 
+<div id="20261208">
+## 2026-12-08
+</div>
+
+The next International Obfuscated C Code Contest, **IOCCC30**, will be **open** for
+submissions from **2026-12-08 02:00:02.102832 UTC** to **2027-04-02 06:00:04.240010 UTC**.
+
+The official [mkiocccentry
+toolkit](https://github.com/ioccc-src/mkiocccentry) repo release version
+for **IOCCC30** is **2.12.15 2026-12-07**.
+
+The official `mkiocccentry(1)` tool output, as produced by `mkiocccentry -V`
+shows the minimum required versions for **IOCCC30**:
+
+```
+    mkiocccentry version: 2.5.1 2026-11-18
+    mkiocccentry repo release: 2.12.15 2026-12-07
+    soup library version: 2.4.5 2026-11-18
+    jparse utils version: 2.2.1 2026-06-27
+    jparse UTF-8 version: 2.1.5 2026-09-27
+    jparse library version: 2.5.7 2026-12-03
+```
+
+In regards to the other 3 submission related utilities,
+he minimum required versions for **IOCCC30** are:
+
+```
+    txzchk version: 2.2.1 2026-12-01
+    chksubmit version: 2.2.1 2026-11-18
+    chkentry version: 2.4.1 2026-11-18
+```
+
+We hope to avoid updating the toolkit while **IOCCC30** is open for
+submissions.  Nevertheless, should a mid-contest update be required, we
+will endeavor to make any such updates backward compatible where possible.
+
+**IMPORTANT NOTE**: The [mkiocccentry
+toolkit](https://github.com/ioccc-src/mkiocccentry) has been updated
+for **IOCCC30**.  The **old IOCCC29** mkiocccentry toolkit will
+**NOT** work for **IOCCC30**.  If you have downloaded and/or installed
+the mkiocccentry toolkit previously, you **MUST** update the toolkit in
+order for your submission to be accepted as valid.
+
+For information on how to enter **IOCCC30**, see: [quick-start.html#enter](quick-start.html#enter)
+
+
 <div id="20261207">
 ## 2026-12-07
 </div>
@@ -87,7 +133,9 @@ For the most part, we added missing vertical diff marks, as well as improved the
 (also vertical diff marked).
 </p>
 
-The preliminary [IOCCC30 mkiocccentry toolkit](https://github.com/ioccc-src/mkiocccentry) has undergone some minor technical changes,
+The preliminary [IOCCC30 mkiocccentry
+toolkit](https://github.com/ioccc-src/mkiocccentry) has undergone some
+minor technical changes.
 
 All those will become finalized when **IOCCC30** enters the **OPEN** state on **2026-12-08 02:00:02.102832 UTC**.
 
@@ -113,7 +161,8 @@ For information on how to enter **IOCCC30**, see: [quick-start.html#enter](quick
 ## 2026-11-06
 </div>
 
-The next International Obfuscated C Code Contest, **IOCCC30**, will enter the **PENDING** state on: **2026-11-07 21:20:15.193421 UTC**
+The next International Obfuscated C Code Contest, **IOCCC30**, will
+enter the **PENDING** state on: **2026-11-07 21:20:15.193421 UTC**.
 
 During the **PENDING** state, the preliminary
 [IOCCC30 rules](next/rules.html), the preliminary [IOCCC30
