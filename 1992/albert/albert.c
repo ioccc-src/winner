@@ -91,13 +91,13 @@ PP **pp, *ppp;
             ppPppp(pp,ppp->p);
             for (p=ppp;p!=*pp;p=p->p)
             {
-                int qq=4;
+                int qq=4,cc;
                 if ((((( qqq<47                            &&
                          (qq=0,p->qq+=p->p->qq-96)>=48-qqq ||
                          qqq>46                            &&
                          (p->qq-=p->p->qq)<0                   ))))) 
                 {
-                    p->qq += qqq+qq;
+                    p->qq += qqq+qq,qq||(cc=(p->qq-48)/(48-qqq),p->qq-=cc*(48-qqq));
                     if ( p->p==P && qqq<=46 )
                     {
                         P->p->P = new(PP);
@@ -107,7 +107,7 @@ PP **pp, *ppp;
                         P->qq = 48;
                     }
 
-                    p->p->qq+=qq==0;
+                    p->p->qq+=qq==0?cc+1:0;
                     p->p->qq-=qq!=0;
                 }
                 else
@@ -129,7 +129,7 @@ PP **pp, *ppp;
 
         }
 
-        if (ppp!=ppp->p->p )
+        if (ppp!=ppp->p->p||qqq<47 )
             longjmp(ppp->ppp,aaaaaa);
         else
         {
