@@ -411,7 +411,7 @@ to cycle in the opposite direction of the **TAB** key.
 
 
 <div id="howe_solution">
-#### Fun challenge solution for [2025/howe](howe/index.html)
+### Fun challenge solution for [2025/howe](howe/index.html)
 </div>
 
 [Thomas Cort](https://github.com/tcort) on **2026 Dec 14** presented this
