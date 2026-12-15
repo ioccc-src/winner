@@ -7970,7 +7970,7 @@ of your repo's `README.md` file.
 Then consider submitting your solution by submitting a
 [GitHub pull request](#pull_request) against the IOCCC year's `challenge.md` file
 containing a link in [markdown form link form](markdown.html#links) to your solution.
-Feel free to credit/identify yourself when you modify the `challeng.md` file
+Feel free to credit/identify yourself when you modify the `challenge.md` file
 in your [GitHub pull request](#pull_request).
 
 **SUGGESTION**: For a few examples of a few **good solutions to fun challenges**", see:
