@@ -402,12 +402,20 @@ the `!=1` in the code:
 ## Fun challenge for [2025/howe](howe/index.html)
 </div>
 
-This fun challenge is still **OPEN**.
+This fun challenge is still **CLOSED**.
 
 Modify `prog.c` so that the code is
 slightly harder to play by allowing the closest invader to be killed.
 Compensate slightly for that difficulty increase by allowing the **shift TAB** key
 to cycle in the opposite direction of the **TAB** key.
+
+
+<div id="howe_solution">
+### Fun challenge solution for [2025/howe](howe/index.html)
+</div>
+
+[Thomas Cort](https://github.com/tcort) on **2026 Dec 14** presented this
+[2025/howe fun challenge solution](https://github.com/tcort/ioccc-fun-challenges/blob/main/2025/howe/CHALLENGE.md).
 
 
 <div id="jhshrvdp">
