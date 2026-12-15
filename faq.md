@@ -1,6 +1,6 @@
 # IOCCC FAQ Table of Contents
 
-This is FAQ version **30.02 2026-10-22**.
+This is FAQ version **30.03 2026-12-15**.
 
 
 ## 0. [Entering the IOCCC: the bare minimum you need to know](#enter_questions)
@@ -726,7 +726,7 @@ may copy `prog.c` to a different filename as part of the compiling/building proc
     # Makefile continues below ...
 ```
 
-**IMPORANT**: Observe that the `all` rule is the first make rule so that `make all`,
+**IMPORTANT**: Observe that the `all` rule is the first make rule so that `make all`,
 and `make` both make everything for your submission.
 
 We recommend that the `make clobber` rule remove files that your entry
@@ -6267,7 +6267,7 @@ the "**original source file**" and that, for some reason, the file
 is **NOT** the original source code, please do **NOT** attempt to modify it.
 
 **IMPORTANT NOTE**: If you believe that the "**original source file**" is
-**NOT** the original source code, then plesse open an
+**NOT** the original source code, then please open an
 [IOCCC issue](https://github.com/ioccc-src/winner/issues) and describe the
 problem to the [IOCCC judges](judges.html), including what you believe
 is the correct "**original source file**".
