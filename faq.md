@@ -1,6 +1,6 @@
 # IOCCC FAQ Table of Contents
 
-This is FAQ version **30.02 2026-10-22**.
+This is FAQ version **30.03 2026-12-15**.
 
 
 ## 0. [Entering the IOCCC: the bare minimum you need to know](#enter_questions)
