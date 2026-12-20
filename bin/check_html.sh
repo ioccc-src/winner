@@ -303,7 +303,7 @@ VNU_TOOL="$VNU_TOOL_DIR/$(basename -- "$VNU_TOOL")"
 #
 # Set VNU_MIN_VERSION below to the minimum tested vnu version.
 #
-export VNU_MIN_VERSION="26.11.28"
+export VNU_MIN_VERSION="26.12.17"
 if ! VNU_TOOL_VERSION=$("$VNU_TOOL" --version); then
     echo "$0: ERROR: unable to obtain vnu version from: $VNU_TOOL" 1>&2
     exit 5

@@ -26,16 +26,16 @@ jobs:
     # To determine the SHA256 checksums when updating versions:
     #
     #   Pandoc:
-    #      export PANDOC_MIN_VERSION=3.14 ; curl -fsSL "https://github.com/jgm/pandoc/releases/download/${PANDOC_MIN_VERSION}/pandoc-${PANDOC_MIN_VERSION}-1-amd64.deb" | shasum -a 256
+    #      export PANDOC_MIN_VERSION=3.15 ; curl -fsSL "https://github.com/jgm/pandoc/releases/download/${PANDOC_MIN_VERSION}/pandoc-${PANDOC_MIN_VERSION}-1-amd64.deb" | shasum -a 256
     #
     #   vnu:
-    #      export VNU_MIN_VERSION=26.11.28 ; curl -fsSL "https://registry.npmjs.org/vnu-jar/-/vnu-jar-${VNU_MIN_VERSION}.tgz" | tar -xOzf - package/build/dist/vnu.jar | shasum -a 256
+    #      export VNU_MIN_VERSION=26.12.17 ; curl -fsSL "https://registry.npmjs.org/vnu-jar/-/vnu-jar-${VNU_MIN_VERSION}.tgz" | tar -xOzf - package/build/dist/vnu.jar | shasum -a 256
     #
     env:
-      PANDOC_MIN_VERSION: "3.14"
-      PANDOC_SHA256: "dedb81f20345b76d7168ba551d90abceb707977fece789a79874094fe3833915"
-      VNU_MIN_VERSION: "26.11.28"
-      VNU_JAR_SHA256: "0e185f9a3796997c88192a0cce2bb37a691a9a2b9730fd72f966652e53994b4f"
+      PANDOC_MIN_VERSION: "3.15"
+      PANDOC_SHA256: "8cb01c687bb34322bbd52e8f159ef91132cba729030f047ffcb4a9cc8b2f35e4"
+      VNU_MIN_VERSION: "26.12.17"
+      VNU_JAR_SHA256: "28161bb76bb0d2cd0783c8d57e4516d79495f581815e675759c8f0b653d45b4d"
 
     steps:
     - uses: actions/checkout@v7

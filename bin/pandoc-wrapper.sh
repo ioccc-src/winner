@@ -330,7 +330,7 @@ export PANDOC_TOOL_VERSION
 #
 # Set PANDOC_MIN_VERSION below to the minimum tested pandoc version.
 #
-export PANDOC_MIN_VERSION="3.14"
+export PANDOC_MIN_VERSION="3.15"
 
 
 # verify that we have a topdir directory
