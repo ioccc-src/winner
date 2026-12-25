@@ -162,13 +162,13 @@ not apply to other markdown files), **PLEASE** start at level three up to level 
 
 <span style="color:red">&#x274c;</span> Incorrect.
 ```` <!---markdown-->
- ``` <!---sh-->
-echo "This shell code block is NOT properly indented!"
-echo 'Please indent your code blocks with multiples of four (4) ASCII SPACES!"
-```
+    ``` <!---sh-->
+    echo "This shell code block is NOT properly indented!"
+    echo 'Please indent your code blocks with multiples of four (4) ASCII SPACES!"
+    ```
 ````
 
-We request that you indent the code block by multiples of four (4)
+We request that you indent the contents of the code block by multiples of four (4)
 ASCII SPACES, never TAB (␉):
 
 <span style="color:green">&#x2714;</span> Correct.
