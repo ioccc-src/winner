@@ -53,7 +53,7 @@ VERSION = "1.0.6 2026-12-07"
 #
 # Set VNU_MIN_VERSION below to the minimum tested vnu version.
 #
-VNU_MIN_VERSION = "26.11.28"
+VNU_MIN_VERSION = "26.12.17"
 SCRIPT = Path(__file__).with_name("check_html.sh").resolve()
 HELPER = Path(__file__).with_name("check_html.py").resolve()
 REPO = SCRIPT.parent.parent
