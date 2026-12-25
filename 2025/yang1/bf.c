@@ -28,6 +28,7 @@ typedef enum
    kShift,  /* Adjust pointer.  Argument is amount of shift to apply. */
    kBegin,  /* Start of loop.  Argument is index at one past end of loop. */
    kEnd,    /* End of loop.  Argument is index at start of loop. */
+   kZero,   /* Set data to zero.  Argument is ignored. */
    kInput,  /* Read input. */
    kOutput  /* Write output. */
 } Opcode;
@@ -201,6 +202,24 @@ static Program *LoadProgram(FILE *input)
             program->size++;
 
             program->code[addr_stack[stack_size]].arg = program->size;
+
+            /* Replace "[-]" pattern with zero initialization.
+
+               We need to recognize the "[-]" pattern since we wouldn't
+               enter the loop on an uninitialized cell, so we need this
+               rewrite to mark cells as zero-initialized.
+
+               Also, "[-]" pattern is fairly common, so this is something
+               of an optimization.                                        */
+            if( program->size >= 3 &&
+                program->code[program->size - 3].op == kBegin &&
+                program->code[program->size - 2].op == kAdd &&
+                program->code[program->size - 2].arg == -1 &&
+                program->code[program->size - 1].op == kEnd )
+            {
+               program->code[program->size - 3].op = kZero;
+               program->size -= 2;
+            }
             break;
 
          default:
@@ -293,6 +312,14 @@ static int Run(const Program *program, Tape *tape, FILE *input)
 
          case kEnd:
             ip = program->code[ip].arg;
+            break;
+
+         case kZero:
+            if( ExtendTape(tape, dp) != 0 )
+               return 1;
+            tape->data[dp] = 0;
+            tape->size = tape->size > dp + 1 ? tape->size : dp + 1;
+            ip++;
             break;
 
          case kInput:
