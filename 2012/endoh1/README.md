@@ -41,7 +41,7 @@ The files [endoh1.alt.c](%%REPO_URL%%/2012/endoh1/endoh1.alt.c) and
 [endoh1_color.alt.c](%%REPO_URL%%/2012/endoh1/endoh1_color.alt.c) correspond to [endoh1.c](%%REPO_URL%%/2012/endoh1/endoh1.c) and
 [endoh1_color.c](%%REPO_URL%%/2012/endoh1/endoh1_color.c) but which allow you to speed up or slow down
 the fluid and change the behaviour of the fluid. The file
-[endoh1.alt2.c](%%REPO_URL%%/2012/endoh1/endoh1.alt.c) is deobfuscated and was provided by the author.
+[endoh1.alt2.c](%%REPO_URL%%/2012/endoh1/endoh1.alt2.c) is deobfuscated and was provided by the author.
 
 
 ### Alternate build:
