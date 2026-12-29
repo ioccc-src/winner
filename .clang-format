@@ -3,61 +3,95 @@
 # clang-format options
 ######################
 
-# ####
-# NOTE: The IOCCC style is somewhat similar to the Linux Kernel style
+# ############################################################## #
 #
-# See: https://clang.llvm.org/docs/ClangFormatStyleOptions.html
+# The Landon Noll C style is somewhat similar to the LLVM style,
+# and is also somewhat similar to the "classic kernel" style.
 #
-# NOTE: Linux Kernel style differences will be noted in comments below, with
-#       the Kernel style setting noted in a "Kernel style uses:" comment.
-# ####
+# As of 2026, we restrict ourselves to clang-format options no
+# later than version 23.  In particular, the minimum supported
+# clang-format option set are those options supported by:
+#
+#     clang-format version 23.1.8
+#
+# The original LLVM style may be determined by:
+#
+#     clang-format --dump-config --style=LLVM
+#
+# When installed as .clang-format, the style may be shown by:
+#
+#     clang-format --dump-config --style=file
+#
+# In some cases we set the SAME option as LLVM when a given
+# style is deemed important, and in case LLVM changes later.
+#
+# See also:
+#
+#       https://clang.llvm.org/docs/ClangFormatStyleOptions.html
+#       https://llvm.org/docs/CodingStandards.html
+#
+# ############################################################## #
 
-# A style complying with the LLVM coding standards
-#
-# See: https://llvm.org/docs/CodingStandards.html#include-style
+# ############################### #
+# LLVM - We start with LLVM style #
+# ############################### #
 #
 BasedOnStyle: LLVM
 
 # Never put short ifs on the same line
 #
-AllowShortIfStatementsOnASingleLine: false
+# LLVM: AllowShortIfStatementsOnASingleLine: Never
+#
+AllowShortIfStatementsOnASingleLine: Never
 
 # Use the same indentation level as for the switch statement
+#
+# LLVM: IndentCaseLabels: false
 #
 IndentCaseLabels: false
 
 # Always attach braces to surrounding context
 #
+# LLVM: BreakBeforeBraces: Attach
+#
 BreakBeforeBraces: Linux
 
 # The number of columns to use for indentation
 #
-# Kernel style uses: IndentWidth: 8
+# LLVM: IndentWidth:     2
+#
+# NOTE: The "classic kernel" style often used an IndentWidth of 8.
 #
 IndentWidth: 4
 
 # Never use tab to indent
 #
-# Kernel style uses: UseTab: Always
+# LLVM: UseTab:          Never
 #
 UseTab: Never
 
 # Align escaped newlines as far left as possible, using the last line of the
-# preprocessor directive as the reference if it’s the longest.
+# preprocessor directive as the reference if it is the longest.
 #
-# Kernel style uses: AlignEscapedNewlines: Right
+# LLVM: AlignEscapedNewlines: Right
 #
 AlignEscapedNewlines: LeftWithLastLine
 
 # The column limit
 #
-# Kernel style uses: ColumnLimit: 80
+# This allows us to create terminal windows 132 columns wide without lines
+# reaching the far right and edge of the window, and for editors that like to
+# line wrap, avoids such line wrapping.
+#
+# LLVM: ColumnLimit:     80
+#
+# NOTE: The "classic kernel" style often used an ColumnLimit of 80.
 #
 ColumnLimit: 131
 
 # The number of columns to use for indentation of preprocessor statements
 #
-# NOTE: When set to -1 (default) IndentWidth is used also for preprocessor statements.
+# When set to -1 (default), IndentWidth is used also for preprocessor statements.
 #
 # Kernel style uses: PPIndentWidth: -1
 #
@@ -65,16 +99,31 @@ PPIndentWidth: 2
 
 # Indents directives after the hash
 #
-# Kernel style uses: IndentPPDirectives: None
+# LLVM: PPIndentWidth:   -1
 #
 IndentPPDirectives: AfterHash
 
+# Add a return between function return type and the function name
+#
+# LLVM: BreakAfterReturnType: None
+#
+BreakAfterReturnType: AllDefinitions
+
+# Leave the order of include alone
+#
+# In some cases, the order of includes is critical.  Moreover, we tend to include
+# <system.h> header files before our own.
+#
+# LLVM: SortIncludes:    CaseSensitive
+#
+SortIncludes: Never
+
 # Insert braces after control statements (if, else, for, do, and while) in
 #
-# Kernel style uses: InsertBraces: false
+# LLVM: InsertBraces:    false
 #
-# WARNING: Setting this option to true could lead to incorrect code formatting due to clang-format’s
-#          lack of complete semantic information. As such, extra care should be taken to review code
-#          changes made by this option!
+# WARNING: Setting this option to true could lead to incorrect code formatting
+#          due to clang-format's lack of complete semantic information. As such,
+#          extra care should be taken to review code changes made by this option!
 #
 InsertBraces: true
